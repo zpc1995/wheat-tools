@@ -452,6 +452,10 @@ console.log('--- 权威参照物：CPython mimetypes ---');
         toml: {
           null: 'CPython 3.13 起才收录 .toml（application/toml），与本表一致；更早版本不认识它。',
         },
+        sh: {
+          'application/x-sh':
+            'CPython 3.14 / 更新的系统 mime.types 把 .sh 改成 application/x-sh；本表沿用 text/x-sh（两者都未注册）。',
+        },
       };
 
       const seenDivergences = new Set();
@@ -514,10 +518,27 @@ console.log('--- 权威参照物：CPython mimetypes ---');
       console.log(
         `      本次实际出现的版本分歧：${seenVersionDivergences.size > 0 ? [...seenVersionDivergences].join(', ') : '（无，当前解释器与本表一致）'}`,
       );
+      // A subset, not an exact match: Python occasionally learns an extension
+      // (3.14 knows .php and .weba; 3.13 did not). If it learns one and the type
+      // agrees with this table that is progress, not a failure; if it disagrees
+      // the loop above already reports it as undocumented. What must not happen
+      // is an extension falling through as "Python is silent" without being in
+      // the pinned list.
+      const unexpectedUnknown = [...unknowns].filter((ext) => !PYTHON_UNKNOWN.has(ext)).sort();
+      check('Python 未收录的扩展名都在预期清单内', unexpectedUnknown, []);
+      const newlyKnown = [...PYTHON_UNKNOWN]
+        .filter((ext) => answers.get(ext) !== null && !DIVERGENCES[ext])
+        .sort();
+      console.log(
+        `      Python 现在也认识的、原先记为未收录的扩展名：${newlyKnown.length > 0 ? newlyKnown.join(', ') : '（无）'}`,
+      );
       check(
-        'Python 未收录的扩展名与预期清单一致',
-        [...unknowns].sort(),
-        [...PYTHON_UNKNOWN].sort(),
+        '新认识的扩展名要么与本表一致、要么已记录分歧',
+        newlyKnown.filter((ext) => {
+          const row = pairs.find(([candidate]) => candidate === ext);
+          return row === undefined;
+        }),
+        [],
       );
       const knownToPython = pairs.filter(([ext]) => answers.get(ext) !== null).length;
       check(`Python 认识其中 ${knownToPython} 条扩展名（其余未注册）`, knownToPython >= 115, true);
