@@ -116,6 +116,10 @@ function punycodeDigit(code: number): number {
 
 /** Decodes one Punycode label (RFC 3492), without the `xn--` prefix. */
 function punycodeDecodeLabel(input: string): string | null {
+  // An empty encoded label is malformed, and decoding it must not yield the empty
+  // string: the caller uses a null result to fall back to the original label, and
+  // an empty string would silently erase the label instead.
+  if (input.length === 0) return null;
   const output: number[] = [];
   let n = PUNYCODE_INITIAL_N;
   let i = 0;
@@ -160,7 +164,13 @@ function punycodeDecodeLabel(input: string): string | null {
   }
 
   let result = '';
-  for (const code of output) result += String.fromCodePoint(code);
+  for (const code of output) {
+    // Reject control characters and other non-IDN code points. Without this,
+    // malformed input such as `xn--a` decoded to U+0080 and was returned as a
+    // "Unicode domain", which is worse than keeping the original label.
+    if (code <= 0x20 || (code >= 0x7f && code <= 0x9f)) return null;
+    result += String.fromCodePoint(code);
+  }
   return result;
 }
 
