@@ -1128,6 +1128,54 @@ console.log('\n--- RTMP 提示（工具本身不推 RTMP）---');
   check('ffmpeg 命令是循环推流（便于拉流验证）', hint.ffmpegCommand.includes('-stream_loop'), true);
 }
 
+
+console.log('\n--- 端口推断协议（webrtc://host:443 不该推导成 http://）---');
+{
+  const p443 = M.parseWebrtcUrl('webrtc://h:443/live/s');
+  const srs443 = M.buildEndpoint(p443, { kind: 'srs' });
+  check('443 端口按 HTTPS 推导', srs443.url, 'https://h/rtc/v1/whep/?app=live&stream=s');
+  check('443 的说明里点出了推断', srs443.notes.join(' ').includes('443'), true);
+
+  const mt443 = M.buildEndpoint(p443, { kind: 'mediamtx' });
+  check('mediamtx 同样用 HTTPS', mt443.url, 'https://h/live/s/whep');
+
+  // An explicit HTTP port still wins over the scheme guess: asking for HTTP on
+  // 8080 means plain http, not https on a non-TLS port.
+  check('显式 HTTP 端口覆盖 443 推断', M.buildEndpoint(p443, { kind: 'srs', httpPort: 8080 }).url,
+    'http://h:8080/rtc/v1/whep/?app=live&stream=s');
+
+  const p80s = M.parseWebrtcUrl('webrtcs://h:80/live/s');
+  check('webrtcs + 80 端口按 HTTP 推导', M.buildEndpoint(p80s, { kind: 'srs' }).url,
+    'http://h/rtc/v1/whep/?app=live&stream=s');
+  check('说明里提到这是明文 HTTP', M.buildEndpoint(p80s, { kind: 'srs' }).notes.join(' ').includes('http'), true);
+
+  // 443 on an https scheme stays https and produces no spurious note.
+  const p443s = M.parseWebrtcUrl('webrtcs://h:443/live/s');
+  check('webrtcs + 443 仍为 HTTPS', M.buildEndpoint(p443s, { kind: 'srs' }).url,
+    'https://h/rtc/v1/whep/?app=live&stream=s');
+}
+
+console.log('\n--- 混合内容检测（HTTPS 页面无法请求 http:// 端点）---');
+{
+  const blocked = M.detectMixedContent('https:', 'http://media.example.com:8080/whip');
+  check('HTTPS 页面的 http 端点被判定为拦截', blocked.blocked, true);
+  check('给出可读原因', typeof blocked.reason === 'string' && blocked.reason.includes('NetworkError'), true);
+  check('至少给出两条建议', Array.isArray(blocked.suggestions) && blocked.suggestions.length >= 2, true);
+  check('建议里提到 HTTPS 或反向代理', blocked.suggestions.join(' ').includes('HTTPS'), true);
+
+  for (const host of ['localhost', '127.0.0.1', '[::1]']) {
+    const loop = M.detectMixedContent('https:', `http://${host}:8080/whep`);
+    check(`回环地址 ${host} 不被拦截`, loop.blocked, false);
+    check(`回环地址 ${host} 会被单独标记`, loop.loopback, true);
+  }
+
+  check('https 端点不受限', M.detectMixedContent('https:', 'https://media.example.com/whep').blocked, false);
+  check('http 页面不受限', M.detectMixedContent('http:', 'http://media.example.com/whip').blocked, false);
+  check('非法地址不误报', M.detectMixedContent('https:', 'not a url').blocked, false);
+  check('空协议不误报', M.detectMixedContent('', 'http://media.example.com/whep').blocked, false);
+  check('协议大小写不敏感', M.detectMixedContent('HTTPS:', 'http://media.example.com/whep').blocked, true);
+}
+
 console.log('\n' + (usingFixture ? 'SDP 样本：真实 Chromium offer' : 'SDP 样本：内置等价样本'));
 console.log(`${passed}/${passed + failed} passed${failed ? `, ${failed} FAILED` : ''}`);
 process.exit(failed === 0 ? 0 : 1);

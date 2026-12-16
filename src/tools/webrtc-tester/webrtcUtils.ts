@@ -528,19 +528,36 @@ export function buildEndpoint(
     }
   }
 
+  // A port of 443 only makes sense over TLS, and 80 only in the clear. Deriving
+  // `http://host:443` produced a URL that no browser on an HTTPS page will fetch
+  // and that a TLS listener cannot answer at all — which is exactly what a user
+  // hit by writing `webrtc://host:443/...`. The scheme follows the port unless
+  // `webrtcs://` already said otherwise.
+  let effectiveScheme = scheme;
+  if (!parsed.secure && port === 443) {
+    effectiveScheme = 'https';
+    notes.push(
+      '端口 443 推断为 HTTPS，端点以 https:// 开头；若服务端确实在 443 上跑明文 HTTP（少见），' +
+        '请改用完整 HTTP 端点直接填写。',
+    );
+  } else if (parsed.secure && port === 80) {
+    effectiveScheme = 'http';
+    notes.push('端口 80 推断为明文 HTTP，端点以 http:// 开头；HTTPS 页面无法请求它。');
+  }
+
   let filled: string;
   const hostPart = port === null ? parsed.host : `${parsed.host}:${port}`;
   if (options.kind === 'srs') {
     filled =
-      `${scheme}://${hostPart}/rtc/v1/whep/` +
+      `${effectiveScheme}://${hostPart}/rtc/v1/whep/` +
       `?app=${encodeURIComponent(parsed.app)}&stream=${encodeURIComponent(parsed.stream)}`;
   } else if (options.kind === 'mediamtx') {
     filled =
-      `${scheme}://${hostPart}/${encodeURIComponent(parsed.app)}/` +
+      `${effectiveScheme}://${hostPart}/${encodeURIComponent(parsed.app)}/` +
       `${encodeURIComponent(parsed.stream)}/whep`;
   } else {
     filled = fillCustomTemplate(customTemplate, {
-      scheme,
+      scheme: effectiveScheme,
       host: parsed.host,
       app: parsed.app,
       stream: parsed.stream,
@@ -1829,4 +1846,84 @@ export function buildDiagnosticReport(input: DiagnosticReportInput): string {
     ...sessionReportLines('拉流（WHEP）', input.pull, pullEndpoint),
   ];
   return lines.join('\n');
+}
+
+/* ------------------------------------------------------------------ *
+ * Mixed content
+ * ------------------------------------------------------------------ */
+
+export interface MixedContentVerdict {
+  /** True when the browser will refuse the request before it leaves the page. */
+  blocked: boolean;
+  /** One-line reason for the UI, or null when there is nothing to report. */
+  reason: string | null;
+  /** Concrete things the user can change. */
+  suggestions: string[];
+  /** True when the endpoint is a loopback host, which mixed content exempts. */
+  loopback: boolean;
+}
+
+const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '[::1]']);
+
+/**
+ * Decides whether an HTTPS page may fetch the given endpoint.
+ *
+ * Browsers block `http://` subresources from an `https://` page as mixed
+ * content, and JavaScript cannot opt out — the request never reaches the server,
+ * so the page only sees a bare `NetworkError`. Detecting it up front turns a
+ * confusing failure into an explanation before anything is sent.
+ *
+ * Loopback hosts are exempt: `http://localhost`, `http://127.0.0.1` and
+ * `http://[::1]` count as potentially trustworthy origins, so an HTTPS page can
+ * still reach a local server. That exemption is what makes local debugging work,
+ * and it is reported separately rather than being lumped in with the blocked
+ * case.
+ *
+ * Pure on purpose: the caller passes `location.protocol`, so this is testable
+ * without a browser.
+ */
+export function detectMixedContent(
+  pageProtocol: string,
+  endpointUrl: string,
+): MixedContentVerdict {
+  const none: MixedContentVerdict = {
+    blocked: false,
+    reason: null,
+    suggestions: [],
+    loopback: false,
+  };
+
+  const page = pageProtocol.trim().toLowerCase();
+  if (page !== 'https:') return none;
+
+  let endpoint: URL;
+  try {
+    endpoint = new URL(endpointUrl.trim());
+  } catch {
+    return none;
+  }
+  if (endpoint.protocol !== 'http:') return none;
+
+  const host = endpoint.hostname.toLowerCase();
+  if (LOOPBACK_HOSTS.has(host)) {
+    return {
+      blocked: false,
+      reason: null,
+      suggestions: [],
+      loopback: true,
+    };
+  }
+
+  return {
+    blocked: true,
+    reason:
+      `当前页面是 HTTPS，而端点是 http://${endpoint.host}。浏览器会按混合内容直接拦截这个请求，` +
+      '它根本不会到达服务器 —— 页面只会看到一句 NetworkError，服务端日志里也看不到这次请求。',
+    suggestions: [
+      '把服务端的 WHIP/WHEP 也开成 HTTPS（反向代理 + 证书），然后填 https:// 端点或改用 webrtcs:// 地址；',
+      '或者把本工具部署在 http:// 站点下（例如自己的 nginx，见 README 的部署一节），再从那里访问；',
+      '本地调试时把服务端地址写成 localhost / 127.0.0.1 —— 它们被视为可信来源，HTTPS 页面仍可访问。',
+    ],
+    loopback: false,
+  };
 }

@@ -39,6 +39,7 @@ import {
   orderCodecsForPreference,
   parseIceServers,
   parseSdp,
+  detectMixedContent,
   parseWhipResponse,
   parseWebrtcUrl,
   pullStats,
@@ -1072,6 +1073,25 @@ export function WebrtcTesterTool() {
     };
     if (token !== '') headers.Authorization = `Bearer ${token}`;
 
+    // Refuse before sending: an HTTPS page cannot fetch an http:// endpoint, and
+    // the browser gives the page nothing but "NetworkError". Saying so here is the
+    // difference between a five-minute fix and an afternoon of guessing.
+    const mixedContent = detectMixedContent(globalThis.location?.protocol ?? '', normalized.url);
+    if (mixedContent.blocked) {
+      closeActiveSession(session, false);
+      pushRef.current = null;
+      setPushPanel((previous) => ({
+        ...previous,
+        phase: 'error',
+        error: {
+          kind: 'fetch',
+          title: '混合内容被拦截：HTTPS 页面不能请求 http:// 端点',
+          detail: `${mixedContent.reason ?? ''}${mixedContent.suggestions.map((line) => '· ' + line).join(' ')}`,
+        },
+      }));
+      return;
+    }
+
     let response: Response;
     try {
       response = await fetch(normalized.url, {
@@ -1380,6 +1400,25 @@ export function WebrtcTesterTool() {
       Accept: 'application/sdp',
     };
     if (token !== '') headers.Authorization = `Bearer ${token}`;
+
+    // Refuse before sending: an HTTPS page cannot fetch an http:// endpoint, and
+    // the browser gives the page nothing but "NetworkError". Saying so here is the
+    // difference between a five-minute fix and an afternoon of guessing.
+    const mixedContent = detectMixedContent(globalThis.location?.protocol ?? '', endpointUrl);
+    if (mixedContent.blocked) {
+      closeActiveSession(session, false);
+      pullRef.current = null;
+      setPullPanel((previous) => ({
+        ...previous,
+        phase: 'error',
+        error: {
+          kind: 'fetch',
+          title: '混合内容被拦截：HTTPS 页面不能请求 http:// 端点',
+          detail: `${mixedContent.reason ?? ''}${mixedContent.suggestions.map((line) => '· ' + line).join(' ')}`,
+        },
+      }));
+      return;
+    }
 
     let response: Response;
     try {
