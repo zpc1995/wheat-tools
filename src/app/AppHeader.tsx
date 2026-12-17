@@ -24,9 +24,11 @@ const useStyles = makeStyles({
   },
   language: {
     minWidth: '118px',
+    '@media (max-width: 640px)': { minWidth: '88px' },
   },
   theme: {
     minWidth: '112px',
+    '@media (max-width: 640px)': { minWidth: '76px' },
   },
 });
 
@@ -98,6 +100,7 @@ export function AppHeader() {
       <Tooltip content={t('header.designSpec')} relationship="label" withArrow>
         <Button
           as="a"
+          className="wt-header__spec"
           appearance="subtle"
           href="https://fluent2.microsoft.design/"
           target="_blank"

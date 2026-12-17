@@ -1,8 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
   Caption1,
-  Text,
-  Tooltip,
   makeStyles,
   tokens,
 } from '@fluentui/react-components';
@@ -400,19 +398,6 @@ export function LauncherSidebar({ activeId, onSelect }: LauncherSidebarProps) {
         ),
       )}
 
-      <Tooltip content={t('nav.localStorageHint')} relationship="description" withArrow>
-        <Text size={200} style={{ color: tokens.colorNeutralForeground4, padding: '0 8px' }}>
-          {t('nav.localStorageNote')}
-        </Text>
-      </Tooltip>
-
-      {/* Provenance lives here as well as in the launcher footer: the sidebar is
-          always on screen, whereas the footer needs scrolling to reach. */}
-      <Tooltip content={t('app.builtWith')} relationship="description" withArrow>
-        <Text size={200} style={{ color: tokens.colorNeutralForeground4, padding: '0 8px' }}>
-          {t('app.builtWithShort')}
-        </Text>
-      </Tooltip>
     </nav>
   );
 }

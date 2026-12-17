@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Badge,
   Button,
@@ -11,12 +11,11 @@ import {
   tokens,
 } from '@fluentui/react-components';
 import {
+  Dismiss16Regular,
   Search20Regular,
   Star16Filled,
   Star16Regular,
   Wrench24Filled,
-  Wrench16Regular,
-  Code16Regular,
 } from '@fluentui/react-icons';
 import { useHref } from 'react-router-dom';
 import { prefetchTool } from '../tools/registry';
@@ -44,7 +43,8 @@ const useStyles = makeStyles({
     flexWrap: 'wrap',
   },
   search: {
-    maxWidth: '360px',
+    flex: '1 1 260px',
+    maxWidth: '420px',
     minWidth: '220px',
   },
   emptyState: {
@@ -64,24 +64,6 @@ const useStyles = makeStyles({
   },
   starOn: {
     color: tokens.colorPaletteMarigoldForeground1,
-  },
-  footer: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: '16px',
-    marginTop: '28px',
-    paddingTop: '16px',
-    borderTop: `1px solid ${tokens.colorNeutralStroke2}`,
-    color: tokens.colorNeutralForeground3,
-  },
-  footerItem: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '6px',
-  },
-  footerLink: {
-    color: tokens.colorBrandForeground1,
   },
 });
 
@@ -138,10 +120,10 @@ function ToolCard({ tool }: { tool: RegisteredTool }) {
         </span>
         <div className={styles.cardText}>
           <Subtitle1>{localised.name}</Subtitle1>
-          <Text size={200}>{localised.description}</Text>
+          <Text className="wt-tool-card__desc" size={200}>{localised.description}</Text>
         </div>
         {localised.tags.length > 0 && (
-          <div className={styles.tags}>
+          <div className={`${styles.tags} wt-tool-card__tags`}>
             {localised.tags.map((tag) => (
               <Badge key={tag} appearance="tint" color="brand" size="small">
                 {tag}
@@ -157,7 +139,24 @@ function ToolCard({ tool }: { tool: RegisteredTool }) {
 export function HomeLauncher() {
   const styles = useStyles();
   const [query, setQuery] = useState('');
+  const searchRef = useRef<HTMLInputElement>(null);
   const { t } = useI18n();
+
+  // `/` focuses the search box, matching the shortcut users expect on sites with
+  // a single search field. Ignored while typing somewhere else so a slash in an
+  // input is never swallowed.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || target?.isContentEditable) return;
+      event.preventDefault();
+      searchRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -193,12 +192,29 @@ export function HomeLauncher() {
 
       <div className={styles.searchRow}>
         <Input
+          ref={searchRef}
           className={styles.search}
           value={query}
           onChange={(_, data) => setQuery(data.value)}
           placeholder={t('launcher.searchPlaceholder')}
           aria-label={t('launcher.searchLabel')}
+          aria-keyshortcuts="/"
           contentBefore={<Search20Regular />}
+          contentAfter={
+            query !== '' ? (
+              <Button
+                appearance="subtle"
+                size="small"
+                icon={<Dismiss16Regular />}
+                aria-label={t('launcher.clearSearch')}
+                title={t('launcher.clearSearch')}
+                onClick={() => {
+                  setQuery('');
+                  searchRef.current?.focus();
+                }}
+              />
+            ) : undefined
+          }
           type="search"
         />
         <Caption1 aria-live="polite">
@@ -223,25 +239,6 @@ export function HomeLauncher() {
         </div>
       )}
 
-      {/* Provenance, stated on the page itself rather than only in the README:
-          the whole project was written by an agent, and that is worth knowing
-          when judging how much to trust it. */}
-      <footer className={styles.footer}>
-        <Caption1 className={styles.footerItem}>
-          <Wrench16Regular /> {t('footer.local')}
-        </Caption1>
-        <Caption1 className={styles.footerItem}>
-          <Code16Regular /> {t('footer.built')} {t('app.builtWithShort')}
-        </Caption1>
-        <a
-          className={styles.footerLink}
-          href="https://github.com/zpc1995/wheat-tools"
-          target="_blank"
-          rel="noreferrer"
-        >
-          {t('footer.source')} · GitHub
-        </a>
-      </footer>
     </div>
   );
 }

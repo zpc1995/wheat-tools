@@ -71,6 +71,27 @@ body {
   flex: 1 1 auto;
 }
 
+/* Below 640px the brand subtitle and the design-spec link are dropped and the
+   selects shrink, so the header stays on one 56px row. Before this the brand
+   block collapsed to 0px wide and wrapped to 92px tall, overlapping the theme
+   and language selects. */
+@media (max-width: 640px) {
+  .wt-header {
+    gap: 6px;
+    padding: 0 8px;
+  }
+
+  .wt-header__titles {
+    display: none;
+  }
+
+  /* Two classes deep so this outranks the single atomic class Fluent's Button
+     injects at runtime; a one-class rule here lost to it. */
+  .wt-header .wt-header__spec {
+    display: none;
+  }
+}
+
 /* App root: the flex column that makes `.wt-body` height-constrained. Required
    because the mount point (FluentProvider's wrapper) is `display: block`; see
    AppLayout for the full explanation. */
@@ -255,6 +276,23 @@ body {
 .wt-tool-card__link:focus-visible {
   outline: 2px solid var(--colorStrokeFocus2);
   outline-offset: -2px;
+}
+
+.wt-tool-card__desc,
+.wt-tool-card__link .wt-tool-card__desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  /* Three lines of the 12px / 16px Text size used for descriptions. Reserving
+     the height keeps titles, descriptions and tags aligned across a row even
+     when one tool has a much shorter description than its neighbours. */
+  min-height: 48px;
+}
+
+.wt-tool-card__tags {
+  margin-top: auto;
+  padding-top: 4px;
 }
 
 .wt-tool-card__icon {
