@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Badge,
   Button,
   Caption1,
   Input,
@@ -126,9 +125,9 @@ function ToolCard({ tool }: { tool: RegisteredTool }) {
         {localised.tags.length > 0 && (
           <div className={`${styles.tags} wt-tool-card__tags`}>
             {localised.tags.map((tag) => (
-              <Badge key={tag} appearance="tint" color="brand" size="small">
+              <span key={tag} className="wt-tag">
                 {tag}
-              </Badge>
+              </span>
             ))}
           </div>
         )}
@@ -197,62 +196,63 @@ export function HomeLauncher() {
 
   return (
     <div className="wt-page">
-      <header className="wt-hero">
+      <header className="wt-hero wt-hero--home">
         <Title2 as="h1">{t('launcher.title')}</Title2>
         <Text>{t('launcher.subtitle', { count: tools.length })}</Text>
       </header>
 
       <div className={styles.searchRow}>
-        <Input
-          ref={searchRef}
-          className={styles.search}
-          value={query}
-          onChange={(_, data) => setQuery(data.value)}
-          placeholder={t('launcher.searchPlaceholder')}
-          aria-label={t('launcher.searchLabel')}
-          aria-keyshortcuts="/"
-          contentBefore={<Search20Regular />}
-          contentAfter={
-            query !== '' ? (
-              <Button
-                appearance="subtle"
-                size="small"
-                icon={<Dismiss16Regular />}
-                aria-label={t('launcher.clearSearch')}
-                title={t('launcher.clearSearch')}
-                onClick={() => {
-                  setQuery('');
-                  searchRef.current?.focus();
-                }}
-              />
-            ) : undefined
-          }
-          type="search"
-        />
+        <div className={`${styles.search} wt-search-field`}>
+          <Input
+            ref={searchRef}
+            value={query}
+            onChange={(_, data) => setQuery(data.value)}
+            placeholder={t('launcher.searchPlaceholder')}
+            aria-label={t('launcher.searchLabel')}
+            aria-keyshortcuts="/"
+            contentBefore={<Search20Regular />}
+            contentAfter={
+              query !== '' ? (
+                <Button
+                  appearance="subtle"
+                  size="small"
+                  icon={<Dismiss16Regular />}
+                  aria-label={t('launcher.clearSearch')}
+                  title={t('launcher.clearSearch')}
+                  onClick={() => {
+                    setQuery('');
+                    searchRef.current?.focus();
+                  }}
+                />
+              ) : undefined
+            }
+            type="search"
+          />
+        </div>
         <Caption1 aria-live="polite">
           {t('launcher.countOf', { shown: filtered.length, total: tools.length })}
         </Caption1>
       </div>
 
       <div className="wt-category-chips" role="group" aria-label={t('launcher.allCategories')}>
-        <Button
-          size="small"
-          appearance={category === 'all' ? 'primary' : 'secondary'}
+        <button
+          type="button"
+          className={`wt-chip${category === 'all' ? ' wt-chip--on' : ''}`}
           aria-pressed={category === 'all'}
           onClick={() => setCategory('all')}
         >
-          {t('launcher.allCategories')} {tools.length}
-        </Button>
+          {t('launcher.allCategories')} <i>{tools.length}</i>
+        </button>
         {ASSIGNABLE_CATEGORIES.filter((item) => (categoryCounts.get(item.id) ?? 0) > 0).map((item) => (
-          <Button
+          <button
             key={item.id}
-            size="small"
-            appearance={category === item.id ? 'primary' : 'secondary'}
+            type="button"
+            className={`wt-chip${category === item.id ? ' wt-chip--on' : ''}`}
             aria-pressed={category === item.id}
             onClick={() => setCategory(item.id)}
           >
-            {t(`categories.${item.id}` as never)} {categoryCounts.get(item.id) ?? 0}
-          </Button>
+            {t(`categories.${item.id}` as never)} <i>{categoryCounts.get(item.id) ?? 0}</i>
+          </button>
         ))}
       </div>
 

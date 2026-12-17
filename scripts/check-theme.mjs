@@ -1,15 +1,13 @@
 /**
- * Verifies the theme control.
+ * Verifies the single-palette decision.
  *
- * The default here was changed twice (dark, then follow-the-system), so the
- * behaviour is pinned by a check rather than left to manual inspection. The
- * important properties:
+ * The soft-plastic redesign ships a light theme only. This check pins that:
  *
- *   1. With no stored preference, the app follows the OS colour scheme — and
- *      keeps following it live when the OS preference changes.
- *   2. Choosing light or dark pins the choice, even against the OS.
- *   3. "Follow system" can be selected again after pinning.
- *   4. The choice survives a reload.
+ *   1. The rendered mode and `color-scheme` are always light.
+ *   2. There is no theme dropdown any more.
+ *   3. Emulating a dark OS preference does not switch the page.
+ *   4. A legacy `wheat-tools:theme = dark` value in localStorage is ignored.
+ *   5. The language dropdown is still present (it was next to the removed one).
  *
  * `Emulation.setEmulatedMedia` supplies the OS preference, which is the only
  * honest way to test this without changing the machine's settings.
@@ -160,7 +158,7 @@ try {
   // browser's own language would otherwise leak into the check.)
   await evaluate(`try { localStorage.setItem('wheat-tools:locale', 'zh-CN'); } catch {} true`);
 
-  console.log('--- 默认跟随系统 ---');
+  console.log('--- 浅色是唯一主题（软塑新拟态不做深色版）---');
   await setOsScheme('light');
   await call('Page.navigate', { url: `file://${PAGE}` }).catch(() => undefined);
   await sleep(3200);
@@ -169,43 +167,39 @@ try {
   await evaluate(`try { localStorage.setItem('wheat-tools:locale', 'zh-CN'); } catch {} true`);
   await call('Page.reload', {}).catch(() => undefined);
   await sleep(2500);
-  check('系统为浅色时渲染浅色', await evaluate(RENDERED), 'light');
-  check('偏好为 system', await evaluate(PREFERENCE), 'system');
 
+  check('渲染模式固定为 light', await evaluate(RENDERED), 'light');
+  check('color-scheme 为 light', await evaluate(`document.documentElement.style.colorScheme`), 'light');
+  check(
+    '页面上不再有主题下拉',
+    await evaluate(`!document.querySelector('button[aria-label="主题"], button[aria-label="Theme"]')`),
+    true,
+  );
+  check(
+    '页面背景是软塑底色 #E8EBF2',
+    await evaluate(`getComputedStyle(document.body).backgroundColor`),
+    'rgb(232, 235, 242)',
+  );
+
+  console.log('\n--- 系统偏好被忽略 ---');
   await setOsScheme('dark');
-  check('系统切到深色时跟随变化（无需刷新）', await evaluate(RENDERED), 'dark');
+  check('系统切到深色后仍是浅色', await evaluate(RENDERED), 'light');
+  check('系统切到深色后 color-scheme 仍是 light', await evaluate(`document.documentElement.style.colorScheme`), 'light');
 
-  await setOsScheme('light');
-  check('系统切回浅色时也跟随', await evaluate(RENDERED), 'light');
-
-  console.log('\n--- 显式选择会覆盖系统 ---');
-  check('选择了「深色」', await chooseTheme('dark'), true);
-  check('系统为浅色但渲染深色', await evaluate(RENDERED), 'dark');
-  check('偏好记录为 dark', await evaluate(PREFERENCE), 'dark');
-
-  await setOsScheme('dark');
-  check('系统改为深色后仍保持显式选择', await evaluate(RENDERED), 'dark');
-
-  check('选择了「浅色」', await chooseTheme('light'), true);
-  check('系统为深色但渲染浅色', await evaluate(RENDERED), 'light');
-
-  console.log('\n--- 可以退回跟随系统 ---');
-  check('选择了「跟随系统」', await chooseTheme('system'), true);
-  check('系统为深色则渲染深色', await evaluate(RENDERED), 'dark');
-  check('偏好记录为 system', await evaluate(PREFERENCE), 'system');
-
-  console.log('\n--- 选择会被记住 ---');
-  await chooseTheme('light');
+  console.log('\n--- 旧版本留下的暗色偏好被忽略 ---');
+  await evaluate(`try { localStorage.setItem('wheat-tools:theme', 'dark'); } catch {} true`);
   await call('Page.reload', {}).catch(() => undefined);
   await sleep(3000);
-  check('刷新后仍是浅色', await evaluate(RENDERED), 'light');
-  check('刷新后偏好仍是 light', await evaluate(PREFERENCE), 'light');
+  check('旧的 dark 偏好不影响渲染', await evaluate(RENDERED), 'light');
+  check('旧的 dark 偏好不影响 color-scheme', await evaluate(`document.documentElement.style.colorScheme`), 'light');
+  await evaluate(`try { localStorage.removeItem('wheat-tools:theme'); } catch {} true`);
 
-  await setOsScheme('light');
-  await chooseTheme('system');
-  await call('Page.reload', {}).catch(() => undefined);
-  await sleep(3000);
-  check('刷新后跟随系统', await evaluate(PREFERENCE), 'system');
+  console.log('\n--- 语言选择仍可用 ---');
+  check(
+    '仍保留语言下拉',
+    await evaluate(`!!document.querySelector('button[aria-label="界面语言"], button[aria-label="Interface language"]')`),
+    true,
+  );
 } finally {
   chrome.kill();
 }

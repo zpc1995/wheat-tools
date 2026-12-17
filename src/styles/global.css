@@ -1,10 +1,25 @@
 :root {
-  --wt-surface-radius: 12px;
+  --wt-surface-radius: 22px;
   --wt-page-max-width: 1200px;
   /* Single source of truth: the sidebar width is used by the layout, the
      negative margin that pulls the first heading back up, and the drawer. */
   --wt-sidebar-width: 236px;
   --wt-header-height: 56px;
+
+  /* Soft-plastic (neumorphism) palette. One light theme only: a dark variant
+     needs every raised/inset shadow redesigned, not just inverted colours. */
+  --wt-bg: #E8EBF2;
+  --wt-ink: #2A2F3D;
+  --wt-accent: #4F6BFF;
+  --wt-accent-strong: #3D4DFF;
+  --wt-card-shadow: 10px 10px 22px rgba(163, 177, 198, 0.5),
+    -10px -10px 22px rgba(255, 255, 255, 0.9);
+  --wt-card-shadow-hover: 14px 14px 28px rgba(163, 177, 198, 0.55),
+    -14px -14px 28px rgba(255, 255, 255, 0.95);
+  --wt-inset-shadow: inset 4px 4px 9px rgba(163, 177, 198, 0.5),
+    inset -4px -4px 9px rgba(255, 255, 255, 0.9);
+  --wt-inset-shadow-strong: inset 3px 3px 6px rgba(163, 177, 198, 0.55),
+    inset -3px -3px 6px rgba(255, 255, 255, 0.9);
 }
 
 * {
@@ -28,12 +43,13 @@ body {
     'Microsoft YaHei UI', 'PingFang SC', sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  background-color: var(--colorNeutralBackground2);
-  color: var(--colorNeutralForeground1);
+  background-color: var(--wt-bg);
+  color: var(--wt-ink);
 }
 
-/* Fluent 2 “acrylic-lite” header: a translucent surface that keeps the
-   neutral-layer hierarchy visible while scrolling. */
+/* Header: flat on the same cool grey as the page, with a soft shadow instead of
+   a hard divider. No acrylic blur — blur behind a 56px strip is invisible at
+   this colour and costs a compositing layer on every scroll. */
 .wt-header {
   position: sticky;
   top: 0;
@@ -43,14 +59,9 @@ body {
   gap: 12px;
   min-height: 56px;
   padding: 0 20px;
-  background-color: var(--colorNeutralBackground1);
-  border-bottom: 1px solid var(--colorNeutralStroke2);
-  backdrop-filter: saturate(180%) blur(20px);
-  background-color: color-mix(
-    in srgb,
-    var(--colorNeutralBackground1) 88%,
-    transparent
-  );
+  background-color: var(--wt-bg);
+  border-bottom: 0;
+  box-shadow: 0 4px 12px rgba(163, 177, 198, 0.16);
 }
 
 .wt-header__brand {
@@ -120,9 +131,9 @@ body {
   width: var(--wt-sidebar-width);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 16px 12px 24px;
-  border-right: 1px solid var(--colorNeutralStroke2);
-  background-color: var(--colorNeutralBackground2);
+  padding: 20px 14px 24px;
+  border-right: 1px solid rgba(163, 177, 198, 0.22);
+  background-color: var(--wt-bg);
 }
 
 /* The only scroll container for page content. */
@@ -225,16 +236,65 @@ body {
   gap: 6px;
 }
 
+.wt-hero h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-size: 34px;
+}
+
+.wt-hero--home h1 {
+  font-size: 46px;
+}
+
 /* Launcher grid — Fluent 2 card grid, fluid down to a single column. */
 .wt-category-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
+
+.wt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5A6175;
+  background-color: var(--wt-bg);
+  box-shadow: 4px 4px 9px rgba(163, 177, 198, 0.5),
+    -4px -4px 9px rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+}
+
+.wt-chip:hover { color: var(--wt-accent-strong); }
+
+.wt-chip:focus-visible {
+  outline: 2px solid var(--wt-accent);
+  outline-offset: 2px;
+}
+
+.wt-chip--on {
+  color: var(--wt-accent-strong);
+  font-weight: 700;
+  box-shadow: var(--wt-inset-shadow-strong);
+}
+
+.wt-chip i {
+  font-style: normal;
+  font-size: 10px;
+  color: #8A91A6;
+}
+
+.wt-chip--on i { color: var(--wt-accent); }
 
 .wt-tool-grid {
   display: grid;
-  gap: 16px;
+  gap: 20px;
   grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
 }
 
@@ -247,24 +307,22 @@ body {
   flex-direction: column;
   height: 100%;
   border-radius: var(--wt-surface-radius);
-  border: 1px solid var(--colorNeutralStroke2);
-  background-color: var(--colorNeutralBackground1);
-  box-shadow: var(--shadow2);
+  border: 0;
+  background-color: var(--wt-bg);
+  box-shadow: var(--wt-card-shadow);
   transition:
     box-shadow 150ms cubic-bezier(0.33, 0, 0.67, 1),
-    transform 150ms cubic-bezier(0.33, 0, 0.67, 1),
-    border-color 150ms cubic-bezier(0.33, 0, 0.67, 1);
+    transform 150ms cubic-bezier(0.33, 0, 0.67, 1);
 }
 
 .wt-tool-card:hover {
-  box-shadow: var(--shadow8);
+  box-shadow: var(--wt-card-shadow-hover);
   transform: translateY(-2px);
-  border-color: var(--colorNeutralStroke1);
 }
 
 .wt-tool-card:active {
   transform: translateY(0);
-  box-shadow: var(--shadow4);
+  box-shadow: var(--wt-inset-shadow);
 }
 
 .wt-tool-card__link {
@@ -306,10 +364,24 @@ body {
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: 12px;
   font-size: 22px;
-  color: var(--colorBrandForeground1);
-  background-color: var(--colorBrandBackground2);
+  color: var(--wt-accent);
+  background-color: var(--wt-bg);
+  box-shadow: var(--wt-inset-shadow-strong);
+}
+
+/* Tool tags: an inset pill rather than a filled badge, so they sit in the
+   surface instead of floating on top of it. */
+.wt-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--wt-accent);
+  padding: 3px 10px;
+  border-radius: 999px;
+  box-shadow: inset 2px 2px 4px rgba(163, 177, 198, 0.5),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.85);
 }
 
 .wt-tool-card__meta {
@@ -327,9 +399,10 @@ body {
   flex-direction: column;
   min-height: 0;
   border-radius: var(--wt-surface-radius);
-  border: 1px solid var(--colorNeutralStroke2);
-  background-color: var(--colorNeutralBackground1);
-  box-shadow: var(--shadow2);
+  border: 0;
+  background-color: #EDF0F7;
+  box-shadow: 10px 10px 22px rgba(163, 177, 198, 0.42),
+    -10px -10px 22px rgba(255, 255, 255, 0.9);
   overflow: hidden;
 }
 
@@ -339,8 +412,31 @@ body {
   gap: 8px;
   min-height: 44px;
   padding: 6px 8px 6px 14px;
-  border-bottom: 1px solid var(--colorNeutralStroke2);
-  background-color: var(--colorNeutralBackground2);
+  border-bottom: 1px solid rgba(163, 177, 198, 0.25);
+  background-color: transparent;
+}
+
+/* The search box is recessed into the surface, matching the raised cards.
+   The wrapper owns the inset: Fluent's Input does not forward its `className`
+   to the rendered root, so styling the Input directly silently did nothing. */
+.wt-search-field {
+  display: flex;
+  border-radius: 16px;
+  background-color: var(--wt-bg);
+  box-shadow: var(--wt-inset-shadow);
+}
+
+.wt-search-field .fui-Input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+.wt-search-field .fui-Input__field {
+  background-color: transparent !important;
 }
 
 .wt-surface__body {
