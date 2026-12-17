@@ -58,6 +58,12 @@ const useStyles = makeStyles({
     padding: '8px 14px',
     borderBottom: `1px solid ${tokens.colorNeutralStroke3}`,
     ':last-child': { borderBottom: 'none' },
+    '@media (max-width: 640px)': {
+      flexWrap: 'wrap',
+      alignItems: 'flex-start',
+      gap: '6px 10px',
+      padding: '10px 14px',
+    },
   },
   pattern: {
     flex: 'none',
@@ -67,11 +73,18 @@ const useStyles = makeStyles({
     color: tokens.colorBrandForeground1,
     overflowWrap: 'anywhere',
     userSelect: 'all',
+    '@media (max-width: 640px)': {
+      flex: '1 1 100%',
+      width: 'auto',
+    },
   },
   meaning: {
     flex: '1 1 auto',
     minWidth: 0,
     color: tokens.colorNeutralForeground2,
+    '@media (max-width: 640px)': {
+      flex: '1 1 100%',
+    },
   },
   sample: {
     flex: 'none',
@@ -81,6 +94,11 @@ const useStyles = makeStyles({
     color: tokens.colorNeutralForeground3,
     overflowWrap: 'anywhere',
     userSelect: 'all',
+    '@media (max-width: 640px)': {
+      flex: '1 1 auto',
+      maxWidth: '100%',
+      minWidth: 0,
+    },
   },
   pitfalls: {
     display: 'flex',

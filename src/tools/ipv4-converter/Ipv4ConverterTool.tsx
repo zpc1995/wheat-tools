@@ -71,6 +71,9 @@ const useStyles = makeStyles({
     width: '100%',
     borderCollapse: 'collapse',
     fontVariantNumeric: 'tabular-nums',
+    '@media (max-width: 640px)': {
+      minWidth: '640px',
+    },
   },
   headCell: {
     textAlign: 'left',
@@ -112,6 +115,10 @@ const useStyles = makeStyles({
   },
   hint: {
     color: tokens.colorNeutralForeground3,
+  },
+  tableScroll: {
+    width: '100%',
+    overflowX: 'auto',
   },
   scroll: {
     maxHeight: '380px',
@@ -261,10 +268,11 @@ export function Ipv4ConverterTool() {
         {parsed.ok && info && <ClassificationCard info={info} parsed={parsed.value} />}
 
         {parsed.ok && (
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th className={styles.headCell}>表示形式</th>
+          <div className={styles.tableScroll} role="region" aria-label="IPv4 地址表示形式对照表">
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th className={styles.headCell}>表示形式</th>
                 <th className={styles.headCell}>值</th>
                 <th className={styles.headCell}>说明</th>
               </tr>
@@ -291,6 +299,7 @@ export function Ipv4ConverterTool() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
 
         <MessageBar intent="warning">
@@ -353,7 +362,7 @@ export function Ipv4ConverterTool() {
         </div>
 
         {batchResult.rows.length > 0 && (
-          <div className={styles.scroll}>
+          <div className={styles.scroll} role="region" aria-label="批量解析结果">
             <table className={styles.table}>
               <thead>
                 <tr>

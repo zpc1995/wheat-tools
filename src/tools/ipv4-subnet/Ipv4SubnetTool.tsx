@@ -183,6 +183,18 @@ const useStyles = makeStyles({
     borderBottom: `1px solid ${tokens.colorNeutralStroke3}`,
     whiteSpace: 'nowrap',
     width: '180px',
+    '@media (max-width: 640px)': {
+      whiteSpace: 'normal',
+      width: '108px',
+      padding: '7px 8px',
+    },
+  },
+  detailCell: {
+    '@media (max-width: 640px)': {
+      whiteSpace: 'normal',
+      overflowWrap: 'anywhere',
+      padding: '7px 8px',
+    },
   },
   mono: {
     fontFamily: "'Cascadia Code', 'Cascadia Mono', Consolas, monospace",
@@ -191,9 +203,13 @@ const useStyles = makeStyles({
   hint: {
     color: tokens.colorNeutralForeground3,
   },
+  tableScroll: {
+    width: '100%',
+    overflowX: 'auto',
+  },
   scroll: {
     maxHeight: '420px',
-    overflowY: 'auto',
+    overflow: 'auto',
     overscrollBehavior: 'contain',
   },
   badgeRow: {
@@ -298,7 +314,7 @@ function Row({
   return (
     <tr>
       <td className={styles.labelCell}>{label}</td>
-      <td className={mono ? `${styles.cell} ${styles.mono}` : styles.cell} title={title}>
+      <td className={mono ? `${styles.cell} ${styles.mono} ${styles.detailCell}` : `${styles.cell} ${styles.detailCell}`} title={title}>
         {value}
       </td>
     </tr>
@@ -547,9 +563,10 @@ export function Ipv4SubnetTool() {
               </div>
 
               <div className={styles.card}>
-                <table className={styles.table}>
-                  <tbody>
-                    <Row label="网络地址" value={formatIp(info.network)} />
+                <div className={styles.tableScroll} role="region" aria-label="IPv4 子网计算明细">
+                  <table className={styles.table}>
+                    <tbody>
+                      <Row label="网络地址" value={formatIp(info.network)} />
                     <Row
                       label="广播地址"
                       value={
@@ -599,6 +616,7 @@ export function Ipv4SubnetTool() {
                     />
                   </tbody>
                 </table>
+                </div>
               </div>
 
               <div className={styles.sectionHead}>
@@ -622,7 +640,7 @@ export function Ipv4SubnetTool() {
 
               {plan.plan && (
                 <div className={styles.card}>
-                  <div className={styles.scroll}>
+                  <div className={styles.scroll} role="region" aria-label="子网划分方案">
                     <table className={styles.table}>
                       <thead>
                         <tr>

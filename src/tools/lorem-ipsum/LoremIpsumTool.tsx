@@ -60,6 +60,7 @@ const useStyles = makeStyles({
   },
   span: {
     display: 'flex',
+    flexWrap: 'wrap',
     gap: '12px',
   },
   spanTop: {

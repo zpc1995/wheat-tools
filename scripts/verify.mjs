@@ -27,6 +27,7 @@ const BROWSER_CHECKS = new Set([
   'check-sidebar.mjs',
   'check-theme.mjs',
   'check-ui-kit.mjs',
+  'check-layout.mjs',
   'check-stopwatch-ui.mjs',
   'verify-ui.mjs',
 ]);

@@ -62,6 +62,7 @@ const useStyles = makeStyles({
   },
   stats: {
     display: 'flex',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: '8px',
     fontVariantNumeric: 'tabular-nums',
@@ -156,7 +157,7 @@ export function DockerRunComposeTool() {
           </section>
 
           <section className="wt-surface" aria-label="输出">
-            <div className="wt-surface__header">
+            <div className="wt-surface__header" style={{ flexWrap: 'wrap', rowGap: 6 }}>
               <CubeMultipleRegular />
               <Text as="h2" size={300} weight="semibold">
                 docker-compose.yml

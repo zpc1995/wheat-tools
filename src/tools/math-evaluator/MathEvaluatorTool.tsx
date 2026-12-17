@@ -158,16 +158,28 @@ const useStyles = makeStyles({
     lineHeight: 1.8,
     fontSize: '13px',
   },
+  tableScroll: {
+    width: '100%',
+    overflowX: 'auto',
+  },
   table: {
     borderCollapse: 'collapse',
     fontSize: '13px',
     fontFamily: MONO,
+    '@media (max-width: 640px)': {
+      width: '100%',
+    },
   },
   tableCell: {
     padding: '4px 16px 4px 0',
     textAlign: 'left',
     borderBottom: `1px solid ${tokens.colorNeutralStroke3}`,
     whiteSpace: 'nowrap',
+    '@media (max-width: 640px)': {
+      whiteSpace: 'normal',
+      verticalAlign: 'top',
+      padding: '4px 10px 4px 0',
+    },
   },
 });
 
@@ -602,10 +614,11 @@ export function MathEvaluatorTool() {
             <Text as="h2" size={300} weight="semibold">
               优先级与结合性
             </Text>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th className={styles.tableCell}>优先级</th>
+            <div className={styles.tableScroll} role="region" aria-label="运算符优先级与结合性">
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th className={styles.tableCell}>优先级</th>
                   <th className={styles.tableCell}>运算符</th>
                   <th className={styles.tableCell}>结合性</th>
                 </tr>
@@ -638,6 +651,7 @@ export function MathEvaluatorTool() {
                 </tr>
               </tbody>
             </table>
+            </div>
           </div>
 
           <div className={styles.section}>

@@ -50,6 +50,9 @@ const useStyles = makeStyles({
     gap: '16px',
     gridTemplateColumns: 'minmax(0, 1fr) minmax(280px, 380px)',
     alignItems: 'start',
+    '@media (max-width: 900px)': {
+      gridTemplateColumns: 'minmax(0, 1fr)',
+    },
   },
   stack: {
     display: 'flex',
@@ -64,6 +67,7 @@ const useStyles = makeStyles({
   },
   controlRow: {
     display: 'flex',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: '10px',
     padding: '10px 14px',
@@ -77,6 +81,11 @@ const useStyles = makeStyles({
   },
   spacer: {
     flex: '1 1 auto',
+  },
+  colorPair: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px',
   },
   canvasWrap: {
     display: 'flex',
@@ -102,6 +111,7 @@ const useStyles = makeStyles({
     color: tokens.colorNeutralForeground3,
   },
   colorInput: {
+    flex: 'none',
     width: '40px',
     height: '28px',
     padding: '2px',
@@ -418,25 +428,29 @@ export function QrcodeGeneratorTool() {
               </div>
 
               <div className={styles.controlRow}>
-                <Caption1 className={styles.controlLabel}>前景色</Caption1>
-                <input
-                  type="color"
-                  className={styles.colorInput}
-                  value={dark}
-                  onChange={(event) => setDark(event.target.value)}
-                  aria-label="前景色"
-                />
-                <Caption1 className={styles.hint}>{dark}</Caption1>
+                <div className={styles.colorPair}>
+                  <Caption1 className={styles.controlLabel}>前景色</Caption1>
+                  <input
+                    type="color"
+                    className={styles.colorInput}
+                    value={dark}
+                    onChange={(event) => setDark(event.target.value)}
+                    aria-label="前景色"
+                  />
+                  <Caption1 className={styles.hint}>{dark}</Caption1>
+                </div>
                 <span className={styles.spacer} />
-                <Caption1 className={styles.controlLabel}>背景色</Caption1>
-                <input
-                  type="color"
-                  className={styles.colorInput}
-                  value={light}
-                  onChange={(event) => setLight(event.target.value)}
-                  aria-label="背景色"
-                />
-                <Caption1 className={styles.hint}>{light}</Caption1>
+                <div className={styles.colorPair}>
+                  <Caption1 className={styles.controlLabel}>背景色</Caption1>
+                  <input
+                    type="color"
+                    className={styles.colorInput}
+                    value={light}
+                    onChange={(event) => setLight(event.target.value)}
+                    aria-label="背景色"
+                  />
+                  <Caption1 className={styles.hint}>{light}</Caption1>
+                </div>
               </div>
 
               <div className={styles.controlRow}>

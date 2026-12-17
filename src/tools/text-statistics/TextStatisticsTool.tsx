@@ -153,6 +153,11 @@ const useStyles = makeStyles({
     padding: '7px 14px',
     borderBottom: `1px solid ${tokens.colorNeutralStroke3}`,
     ':last-child': { borderBottom: 'none' },
+    '@media (max-width: 520px)': {
+      gridTemplateColumns: 'minmax(0, 1.2fr) 44px minmax(40px, 0.9fr) 46px',
+      gap: '6px',
+      padding: '7px 10px',
+    },
   },
   linesBody: {
     display: 'flex',

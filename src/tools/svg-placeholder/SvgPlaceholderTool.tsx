@@ -53,6 +53,9 @@ const useStyles = makeStyles({
     gap: '18px',
     gridTemplateColumns: 'minmax(280px, 340px) minmax(0, 1fr)',
     alignItems: 'start',
+    '@media (max-width: 900px)': {
+      gridTemplateColumns: 'minmax(0, 1fr)',
+    },
   },
   panel: {
     display: 'flex',

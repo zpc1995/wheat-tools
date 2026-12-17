@@ -454,6 +454,17 @@ body {
   }
 }
 
+/* Headers can carry switches, badges and a select next to the title (online
+   clock, Docker converter). On a phone that row is wider than the card, and
+   flexbox's default shrink squashes the switch labels to one character per
+   line. Wrapping keeps every control readable. */
+@media (max-width: 640px) {
+  .wt-surface__header {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+}
+
 .wt-code-area {
   flex: 1 1 auto;
   width: 100%;
