@@ -17,7 +17,7 @@ import {
   Tooltip,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowDownloadRegular,
   ArrowResetRegular,
@@ -27,7 +27,7 @@ import {
   ImageAddRegular,
   PaintBrushRegular,
   PersonSquareRegular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import {
   useCallback,
   useEffect,

@@ -18,7 +18,7 @@ import {
   tokens,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   Checkmark16Regular,
   Copy16Regular,
@@ -27,7 +27,7 @@ import {
   Lightbulb16Regular,
   ShieldQuestion16Regular,
   Warning16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   MAX_WRAPPER_LAYERS,

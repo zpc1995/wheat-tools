@@ -1,4 +1,4 @@
-import { TextPercentRegular } from '@fluentui/react-icons';
+import { TextPercentRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

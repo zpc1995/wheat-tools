@@ -1,4 +1,4 @@
-import { EmojiRegular } from '@fluentui/react-icons';
+import { EmojiRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

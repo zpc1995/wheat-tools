@@ -17,7 +17,7 @@ import {
   Toaster,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowClockwise16Regular,
   Checkmark16Regular,
@@ -26,7 +26,7 @@ import {
   Key16Regular,
   LockClosed16Regular,
   ShieldKeyhole16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   ENTROPY_BITS,

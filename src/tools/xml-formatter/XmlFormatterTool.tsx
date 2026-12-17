@@ -14,7 +14,7 @@ import {
   Tooltip,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   CheckmarkCircleRegular,
   CheckmarkRegular,
@@ -23,7 +23,7 @@ import {
   DocumentTextRegular,
   WarningRegular,
   BroomRegular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { useCallback, useMemo, useState } from 'react';
 import {
   SAMPLE_XML,

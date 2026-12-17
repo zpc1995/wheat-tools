@@ -5,11 +5,10 @@ import {
   Text,
   Tooltip,
   makeStyles,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
-  Lightbulb20Regular,
   Navigation20Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { BrandMark } from './BrandMark';
 import { useSidebar } from './AppLayout';
 import { LOCALES, useI18n, type Locale } from '../i18n';
@@ -42,9 +41,7 @@ export function AppHeader() {
     <header className="wt-header">
       {/* Works at every width, but means something different at each: on a wide
           screen it collapses the rail, below the breakpoint it opens the overlay
-          drawer. Previously it was hidden above the breakpoint by a CSS rule that
-          Fluent's runtime-injected styles overrode, so it stayed visible and
-          clicking it genuinely did nothing. */}
+          drawer. */}
       <Tooltip
         content={
           narrow
@@ -84,19 +81,6 @@ export function AppHeader() {
       </div>
 
       <span className="wt-header__spacer" />
-
-      <Tooltip content={t('header.designSpec')} relationship="label" withArrow>
-        <Button
-          as="a"
-          className="wt-header__spec"
-          appearance="subtle"
-          href="https://fluent2.microsoft.design/"
-          target="_blank"
-          rel="noreferrer"
-          icon={<Lightbulb20Regular />}
-          aria-label={t('header.designSpec')}
-        />
-      </Tooltip>
 
       <Tooltip content={t('header.switchLanguage')} relationship="label" withArrow>
         <Dropdown

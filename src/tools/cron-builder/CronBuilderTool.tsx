@@ -18,14 +18,14 @@ import {
   Toaster,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   CalendarClock16Regular,
   Checkmark16Regular,
   Copy16Regular,
   Flash16Regular,
   Wrench16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   CRON_TEMPLATES,

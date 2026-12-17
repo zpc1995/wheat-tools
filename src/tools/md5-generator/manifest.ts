@@ -1,4 +1,4 @@
-import { FingerprintRegular } from '@fluentui/react-icons';
+import { FingerprintRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

@@ -1,4 +1,4 @@
-import { CodeTextRegular } from '@fluentui/react-icons';
+import { CodeTextRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

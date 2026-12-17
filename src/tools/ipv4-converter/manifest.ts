@@ -1,4 +1,4 @@
-import { ArrowSwapRegular } from '@fluentui/react-icons';
+import { ArrowSwapRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

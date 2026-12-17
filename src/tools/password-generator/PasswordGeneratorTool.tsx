@@ -20,14 +20,14 @@ import {
   Toaster,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowSync16Regular,
   Checkmark16Regular,
   Copy16Regular,
   Key16Regular,
   Shield16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   AMBIGUOUS,

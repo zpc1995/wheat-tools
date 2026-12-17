@@ -18,12 +18,12 @@ import {
   Toaster,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   Checkmark16Regular,
   Copy16Regular,
   Warning16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import { ListFilter, NoMatches, matchesQuery } from '../../components/ListFilter';
 import { CHEAT_GROUPS, PITFALLS, flagsForEntry } from './cheatsheetData';

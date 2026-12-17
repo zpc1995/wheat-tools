@@ -18,7 +18,7 @@ import {
   ToastTitle,
   Toaster,
   useId,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowDownload16Regular,
   ArrowSync16Regular,
@@ -29,7 +29,7 @@ import {
   DocumentText16Regular,
   SubtractCircle16Regular,
   Wand16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { JsonTree, type JsonValue } from './JsonTree';
 import {
   collectStats,
@@ -48,7 +48,7 @@ const SAMPLE_JSON = `{
   "private": true,
   "toolbox": {
     "framework": "React + Vite",
-    "design": "Fluent 2",
+    "design": "Soft Neumorphism",
     "tools": [
       { "id": "json-formatter", "name": "JSON 格式化", "ready": true },
       { "id": "uuid-generator", "name": "UUID 生成器", "ready": true }

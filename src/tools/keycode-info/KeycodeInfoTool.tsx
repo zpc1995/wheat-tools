@@ -10,12 +10,12 @@ import {
   Text,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   Checkmark16Regular,
   Copy16Regular,
   KeyboardRegular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import { ListFilter } from '../../components/ListFilter';
 import {

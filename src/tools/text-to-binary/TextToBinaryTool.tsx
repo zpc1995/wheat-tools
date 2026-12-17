@@ -17,7 +17,7 @@ import {
   tokens,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowSwap16Regular,
   Broom16Regular,
@@ -25,7 +25,7 @@ import {
   Code16Regular,
   Copy16Regular,
   DocumentText16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import {
   MAX_TABLE_BYTES,
   SEPARATOR_MODES,

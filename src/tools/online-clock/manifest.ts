@@ -1,4 +1,4 @@
-import { ClockRegular } from '@fluentui/react-icons';
+import { ClockRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

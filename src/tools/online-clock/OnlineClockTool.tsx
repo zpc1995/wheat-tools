@@ -17,14 +17,14 @@ import {
   Toaster,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowSync16Regular,
   Clock16Regular,
   Pause16Regular,
   Play16Regular,
   Timer16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import {
   TIMER_PRESETS,
   ZONE_OPTIONS,

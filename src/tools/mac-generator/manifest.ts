@@ -1,4 +1,4 @@
-import { NetworkAdapter16Regular } from '@fluentui/react-icons';
+import { NetworkAdapter16Regular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

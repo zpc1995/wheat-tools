@@ -1,4 +1,4 @@
-import { PersonRegular } from '@fluentui/react-icons';
+import { PersonRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

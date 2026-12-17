@@ -1,4 +1,4 @@
-import { PlugConnectedRegular } from '@fluentui/react-icons';
+import { PlugConnectedRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

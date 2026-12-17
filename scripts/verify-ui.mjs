@@ -306,7 +306,7 @@ try {
     const cards = [...document.querySelectorAll('.wt-tool-card')];
     return {
       cardCount: cards.length,
-      cardTitles: cards.map(c => c.querySelector('.fui-Subtitle1')?.textContent),
+      cardTitles: cards.map(c => c.querySelector('.ui-subtitle1')?.textContent),
       tokensPresent: !!getComputedStyle(document.documentElement)
         .getPropertyValue('--colorNeutralBackground1').trim(),
       bodyBg: getComputedStyle(document.body).backgroundColor,
@@ -374,8 +374,8 @@ try {
       treeText: tree ? tree.innerText.replace(/\\n/g, ' | ').slice(0, 260) : null,
       expandableToggles: [...document.querySelectorAll('.wt-node__toggle')]
         .filter(b => !b.classList.contains('wt-node__toggle--leaf')).length,
-      errorBarVisible: !!document.querySelector('.fui-MessageBar'),
-      badgeText: document.querySelector('.fui-Badge')?.textContent,
+      errorBarVisible: !!document.querySelector('.ui-messagebar'),
+      badgeText: document.querySelector('.ui-badge')?.textContent,
       outputHeader: document.querySelectorAll('.wt-surface__header')[1]?.innerText.replace(/\\n/g,' '),
       highlightClasses: [...new Set([...document.querySelectorAll('.wt-tree span')]
         .map(s => s.className).filter(c => c.startsWith('wt-')))],
@@ -399,7 +399,7 @@ try {
   await evaluate(setValue('textarea', '{"a": 1,}'));
   await sleep(1600);
   report.jsonError = await evaluate(`(() => {
-    const bar = document.querySelector('.fui-MessageBar');
+    const bar = document.querySelector('.ui-messagebar');
     return {
       present: !!bar,
       text: bar ? bar.innerText.replace(/\\n/g,' ').slice(0,180) : null,

@@ -1,4 +1,4 @@
-import { ShieldLockRegular } from '@fluentui/react-icons';
+import { ShieldLockRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

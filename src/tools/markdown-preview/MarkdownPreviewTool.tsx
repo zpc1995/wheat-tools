@@ -17,14 +17,14 @@ import {
   Toaster,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   Broom16Regular,
   Checkmark16Regular,
   Copy16Regular,
   DocumentText16Regular,
   Shield16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   SAMPLE_MARKDOWN,

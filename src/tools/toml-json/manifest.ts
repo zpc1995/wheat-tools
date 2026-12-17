@@ -1,4 +1,4 @@
-import { SettingsRegular } from '@fluentui/react-icons';
+import { SettingsRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

@@ -1,4 +1,4 @@
-import { BuildingBankRegular } from '@fluentui/react-icons';
+import { BuildingBankRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

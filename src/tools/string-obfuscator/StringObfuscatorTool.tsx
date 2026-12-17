@@ -13,14 +13,14 @@ import {
   Text,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowCounterclockwiseRegular,
   Checkmark16Regular,
   ClipboardRegular,
   IncognitoRegular,
   TextGrammarWand16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   DEFAULT_OPTIONS,
@@ -527,7 +527,7 @@ export function StringObfuscatorTool() {
             当前没有字符被替换或插入。反转这类不改变字符集合的变换不会有逐字符的对照项，它的说明在对应步骤里。
           </Caption1>
         ) : (
-          <div className={styles.tableScroll}>
+          <div className={styles.tableScroll} role="region" aria-label="混淆步骤对照表">
             <table className={styles.table}>
               <thead>
                 <tr>
@@ -663,7 +663,7 @@ export function StringObfuscatorTool() {
         )}
 
         {ambiguityRows.length > 0 && (
-          <div className={styles.tableScroll}>
+          <div className={styles.tableScroll} role="region" aria-label="歧义还原对照表">
             <table className={styles.table}>
               <thead>
                 <tr>
@@ -710,7 +710,7 @@ export function StringObfuscatorTool() {
       </div>
 
       <div className={`wt-surface__body ${styles.body}`}>
-        <div className={styles.tableScroll}>
+        <div className={styles.tableScroll} role="region" aria-label="同形字符表">
           <table className={styles.table}>
             <thead>
               <tr>

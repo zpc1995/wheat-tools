@@ -20,7 +20,7 @@ import {
   Toaster,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowUpload16Regular,
   Broom16Regular,
@@ -28,7 +28,7 @@ import {
   Copy16Regular,
   DocumentText16Regular,
   Search16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   BYTES_PER_ROW,

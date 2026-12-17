@@ -17,7 +17,7 @@ import {
   Toaster,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowDownload16Regular,
   ArrowUndo16Regular,
@@ -25,7 +25,7 @@ import {
   Checkmark16Regular,
   Copy16Regular,
   TextBulletListSquare16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   TEXT_OPERATIONS,

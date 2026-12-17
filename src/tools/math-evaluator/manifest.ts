@@ -1,4 +1,4 @@
-import { MathFormulaRegular } from '@fluentui/react-icons';
+import { MathFormulaRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

@@ -1,4 +1,4 @@
-import { RulerRegular } from '@fluentui/react-icons';
+import { RulerRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

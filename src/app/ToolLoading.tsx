@@ -1,4 +1,4 @@
-import { Caption1, Skeleton, SkeletonItem, Text, makeStyles, tokens } from '@fluentui/react-components';
+import { Caption1, Skeleton, SkeletonItem, Text, makeStyles, tokens } from '@ui';
 import { useI18n } from '../i18n';
 
 const useStyles = makeStyles({

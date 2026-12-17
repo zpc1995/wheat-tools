@@ -10,7 +10,7 @@ import {
   Tooltip,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowCounterclockwiseRegular,
   CodeRegular,
@@ -27,7 +27,7 @@ import {
   TextQuoteRegular,
   TextStrikethroughRegular,
   TextUnderlineRegular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import type { ClipboardEvent, DragEvent, ReactElement } from 'react';
 import {

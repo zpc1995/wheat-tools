@@ -18,7 +18,7 @@ import {
   Toaster,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowDownload16Regular,
   Broom16Regular,
@@ -26,7 +26,7 @@ import {
   Copy16Regular,
   QrCode20Regular,
   Sparkle16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import QRCode from 'qrcode';
 import {
   QR_PRESETS,

@@ -17,7 +17,7 @@ import {
   Toaster,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowUpload16Regular,
   Broom16Regular,
@@ -26,7 +26,7 @@ import {
   Dismiss16Regular,
   Key16Regular,
   Shield16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   bytesToBase64,

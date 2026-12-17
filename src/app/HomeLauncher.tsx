@@ -8,14 +8,14 @@ import {
   Title2,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   Dismiss16Regular,
   Search20Regular,
   Star16Filled,
   Star16Regular,
   Wrench24Filled,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { useHref } from 'react-router-dom';
 import { prefetchTool } from '../tools/registry';
 import { useI18n } from '../i18n';

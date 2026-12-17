@@ -19,7 +19,7 @@ import {
   tokens,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowLeft16Regular,
   ArrowRight16Regular,
@@ -30,7 +30,7 @@ import {
   Key16Regular,
   LockClosed16Regular,
   ShieldLock16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   DEFAULT_PERIOD_SECONDS,

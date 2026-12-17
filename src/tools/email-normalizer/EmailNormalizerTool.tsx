@@ -19,13 +19,13 @@ import {
   useId,
   useToastController,
   type SelectTabData,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   Checkmark16Regular,
   Copy16Regular,
   MailRegular,
   ShieldTask16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   DISPOSABLE_EMAIL_DOMAINS,

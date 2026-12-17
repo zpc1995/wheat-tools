@@ -17,10 +17,10 @@
  *
  * ## Why not DOMPurify, or the browser's own parser, as the reference
  *
- * DOMPurify would be the right answer in a product. This repository has no
- * runtime dependency beyond React and Fluent, a tool directory is not allowed to
- * add one, and a sanitiser whose correctness is the whole point must be
- * verifiable in Node without a DOM. So the tokeniser lives here as plain string
+ * DOMPurify would be the right answer in a product. This repository keeps its
+ * runtime dependencies to React and the local UI kit, a tool directory is not
+ * allowed to add one, and a sanitiser whose correctness is the whole point must
+ * be verifiable in Node without a DOM. So the tokeniser lives here as plain string
  * code and is checked against Python's `html.parser` — a parser written by
  * someone else, in another language — rather than against itself.
  *

@@ -4,7 +4,7 @@ import {
   Button,
   Caption1,
   Divider,
-  Field as FluentField,
+  Field,
   Input,
   MessageBar,
   MessageBarBody,
@@ -14,8 +14,8 @@ import {
   Text,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
-import { Checkmark16Regular, Copy16Regular } from '@fluentui/react-icons';
+} from '@ui';
+import { Checkmark16Regular, Copy16Regular } from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import { ListFilter, NoMatches } from '../../components/ListFilter';
 import {
@@ -249,7 +249,7 @@ export function MimeTypesTool() {
         <div className={styles.body}>
           <div className={styles.lookups}>
             <div className={styles.lookupCard}>
-              <FluentField label="扩展名 → MIME 类型" hint="带不带点都行，例如 docx 或 .docx">
+              <Field label="扩展名 → MIME 类型" hint="带不带点都行，例如 docx 或 .docx">
                 <Input
                   className="wt-inline-input"
                   aria-label="按扩展名查询 MIME 类型"
@@ -258,7 +258,7 @@ export function MimeTypesTool() {
                   placeholder="docx"
                   list="wt-mime-extensions"
                 />
-              </FluentField>
+              </Field>
               <datalist id="wt-mime-extensions">
                 {MIME_ENTRIES.flatMap((entry) =>
                   entry.extensions.map((ext) => <option key={`${entry.type}-${ext}`} value={ext} />),
@@ -292,7 +292,7 @@ export function MimeTypesTool() {
             </div>
 
             <div className={styles.lookupCard}>
-              <FluentField label="MIME 类型 → 扩展名" hint="大小写不敏感，可带 charset 参数">
+              <Field label="MIME 类型 → 扩展名" hint="大小写不敏感，可带 charset 参数">
                 <Input
                   className="wt-inline-input"
                   aria-label="按 MIME 类型查询扩展名"
@@ -300,7 +300,7 @@ export function MimeTypesTool() {
                   onChange={(_, data) => setMime(data.value)}
                   placeholder="application/json"
                 />
-              </FluentField>
+              </Field>
               <div className={styles.lookupResult}>
                 {normalizedMime === '' ? (
                   <Caption1 className={styles.note}>输入 MIME 类型查看常用扩展名。</Caption1>

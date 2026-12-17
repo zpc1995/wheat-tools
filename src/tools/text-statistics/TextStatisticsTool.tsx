@@ -17,12 +17,12 @@ import {
   tokens,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   Checkmark16Regular,
   Copy16Regular,
   TextNumberFormatRegular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   READING_SPEED,
@@ -419,7 +419,7 @@ export function TextStatisticsTool() {
                 <Caption1 className={styles.hint}>没有可统计的字符</Caption1>
               </div>
             ) : (
-              <div className={styles.scroll}>
+              <div className={styles.scroll} role="region" aria-label="字符频率表">
                 <table className={styles.table}>
                   <thead>
                     <tr>

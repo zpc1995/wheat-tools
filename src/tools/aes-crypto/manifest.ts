@@ -1,4 +1,4 @@
-import { LockClosedRegular } from '@fluentui/react-icons';
+import { LockClosedRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

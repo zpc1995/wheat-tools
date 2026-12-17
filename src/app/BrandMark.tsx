@@ -1,4 +1,4 @@
-import { makeStyles } from '@fluentui/react-components';
+import { makeStyles } from '@ui';
 
 const useStyles = makeStyles({
   root: {
@@ -20,14 +20,12 @@ interface BrandMarkProps {
  * (browser tab / favicon size), where detailed glyphs collapse into noise, and
  * it ties directly to the `wheat.chat` name.
  *
- * The gradient is the mark's original blue, kept after the brand colour was
- * reverted to Fluent's default. Every stop keeps the white W well above 3:1 (the
- * WCAG threshold for graphical objects), so it stays legible on both light and
- * dark chrome.
+ * The mark keeps its original blue gradient, which also matches the local UI
+ * kit's brand blue. Every stop keeps the white W well above 3:1 (the WCAG
+ * threshold for graphical objects), so it stays legible on the light chrome.
  *
  * A fixed gradient is used rather than `currentColor`: the mark is the one place
- * that should not follow the theme foreground, and these stops read predictably
- * against both light and dark chrome.
+ * that should not follow the foreground colour.
  */
 export function BrandMark({ size = 32, className }: BrandMarkProps) {
   const styles = useStyles();

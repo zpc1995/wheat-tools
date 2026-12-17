@@ -1,4 +1,4 @@
-import { ShareRegular } from '@fluentui/react-icons';
+import { ShareRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

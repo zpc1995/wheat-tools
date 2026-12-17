@@ -31,7 +31,7 @@ export interface ToolManifest {
    * data) and must not be used here. Unknown values fall back to `other`.
    */
   category: ToolCategory;
-  /** Fluent icon element rendered on the launcher card. */
+  /** Icon component from the local UI kit, rendered on the launcher card. */
   icon?: ComponentType;
   /** Optional author / origin note shown in the tool footer. */
   version?: string;

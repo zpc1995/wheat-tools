@@ -28,7 +28,7 @@ import {
   makeStyles,
   mergeClasses,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowCounterclockwise16Regular,
   Checkmark16Regular,
@@ -38,7 +38,7 @@ import {
   Image16Regular,
   Link16Regular,
   TextBulletListSquare16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { copyText } from '../json-formatter/jsonUtils';
 import {

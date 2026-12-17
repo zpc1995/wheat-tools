@@ -13,12 +13,12 @@ import {
   Text,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowClockwiseRegular,
   CopyRegular,
   DocumentTextRegular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { useCallback, useMemo, useState } from 'react';
 import { copyText } from '../json-formatter/jsonUtils';
 import {

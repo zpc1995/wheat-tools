@@ -11,13 +11,13 @@ import {
   Text,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowSync16Regular,
   Checkmark16Regular,
   Copy16Regular,
   Info16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   GLOBAL_ID_BYTES,

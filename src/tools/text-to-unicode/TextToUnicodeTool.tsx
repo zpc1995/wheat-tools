@@ -20,7 +20,7 @@ import {
   Toaster,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowSwap16Regular,
   Broom16Regular,
@@ -29,7 +29,7 @@ import {
   Copy16Regular,
   DocumentText16Regular,
   Table16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import {
   ESCAPE_STYLES,
   describeText,

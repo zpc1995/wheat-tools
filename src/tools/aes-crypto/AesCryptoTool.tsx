@@ -22,7 +22,7 @@ import {
   Toaster,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowUpload16Regular,
   Checkmark16Regular,
@@ -30,7 +30,7 @@ import {
   Key16Regular,
   LockClosed16Regular,
   LockOpen16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   PBKDF2_ITERATIONS,

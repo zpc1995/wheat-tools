@@ -10,7 +10,7 @@ import {
   Text,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowClockwiseRegular,
   ArrowDownloadRegular,
@@ -18,7 +18,7 @@ import {
   InfoRegular,
   LockClosedRegular,
   TagRegular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   DEFAULT_TOKEN_OPTIONS,

@@ -1,4 +1,4 @@
-import { TextBulletListSquareRegular } from '@fluentui/react-icons';
+import { TextBulletListSquareRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

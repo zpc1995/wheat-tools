@@ -1,4 +1,4 @@
-import { TextNumberFormatRegular } from '@fluentui/react-icons';
+import { TextNumberFormatRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

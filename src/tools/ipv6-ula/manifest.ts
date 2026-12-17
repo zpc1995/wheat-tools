@@ -1,4 +1,4 @@
-import { GlobeRegular } from '@fluentui/react-icons';
+import { GlobeRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

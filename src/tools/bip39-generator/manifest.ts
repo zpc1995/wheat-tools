@@ -1,4 +1,4 @@
-import { DocumentKeyRegular } from '@fluentui/react-icons';
+import { DocumentKeyRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

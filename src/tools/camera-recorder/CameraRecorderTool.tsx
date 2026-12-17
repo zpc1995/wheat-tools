@@ -10,7 +10,7 @@ import {
   Text,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowDownloadRegular,
   ArrowSyncRegular,
@@ -20,7 +20,7 @@ import {
   PlayRegular,
   RecordStopRegular,
   StopRegular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   buildFileName,

@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
@@ -23,6 +24,11 @@ const base = process.env.VITE_BASE ?? './';
 export default defineConfig({
   base,
   plugins: [react()],
+  resolve: {
+    // Local replacement for the Fluent components; one specifier keeps the
+    // codemod and every tool's imports independent of directory depth.
+    alias: { '@ui': fileURLToPath(new URL('./src/ui', import.meta.url)) },
+  },
   server: {
     // Bind every interface so the dev server is reachable from other devices
     // on the LAN (and over the tailnet), not just from localhost.

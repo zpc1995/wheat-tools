@@ -14,7 +14,7 @@ import {
   Toaster,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   Checkmark16Regular,
   Copy16Regular,
@@ -22,7 +22,7 @@ import {
   DocumentText16Regular,
   Settings16Regular,
   Warning16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { useCallback, useMemo, useState } from 'react';
 import { copyText } from '../json-formatter/jsonUtils';
 import { DOCKER_RUN_SAMPLE, dockerRunToCompose } from './dockerRunComposeUtils';

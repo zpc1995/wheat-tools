@@ -19,14 +19,14 @@ import {
   Toast,
   ToastTitle,
   Toaster,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowSync16Regular,
   Checkmark16Regular,
   Copy16Regular,
   DocumentText16Regular,
   Filter16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   DEFAULT_DIFF_OPTIONS,

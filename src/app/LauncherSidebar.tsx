@@ -3,13 +3,13 @@ import {
   Caption1,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ChevronDown16Regular,
   ChevronRight16Regular,
   Grid16Filled,
   Star16Filled,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { Link } from 'react-router-dom';
 import { ASSIGNABLE_CATEGORIES, categoryMeta, type ToolCategory } from '../tools/categories';
 import { useI18n, type TranslationKey } from '../i18n';

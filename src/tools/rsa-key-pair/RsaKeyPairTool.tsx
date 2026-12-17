@@ -18,7 +18,7 @@ import {
   tokens,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   Checkmark16Regular,
   Copy16Regular,
@@ -28,7 +28,7 @@ import {
   KeyRegular,
   LockClosedRegular,
   ShieldKeyholeRegular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   ALLOWED_MODULUS_LENGTHS,

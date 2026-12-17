@@ -1,4 +1,4 @@
-import { ColorRegular } from '@fluentui/react-icons';
+import { ColorRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

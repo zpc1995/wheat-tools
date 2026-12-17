@@ -6,8 +6,8 @@ import {
   Tooltip,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
-import { Dismiss16Regular, Search16Regular } from '@fluentui/react-icons';
+} from '@ui';
+import { Dismiss16Regular, Search16Regular } from '@ui';
 
 /**
  * Search/filter helpers and a small input for tools whose content is a long list.

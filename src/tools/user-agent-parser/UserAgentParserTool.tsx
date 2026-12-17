@@ -11,8 +11,8 @@ import {
   Text,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
-import { Checkmark16Regular, Copy16Regular } from '@fluentui/react-icons';
+} from '@ui';
+import { Checkmark16Regular, Copy16Regular } from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   DEVICE_TYPE_LABELS,

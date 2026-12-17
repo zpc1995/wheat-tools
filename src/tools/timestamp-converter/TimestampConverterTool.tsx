@@ -18,14 +18,14 @@ import {
   Toaster,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowSync16Regular,
   Checkmark16Regular,
   Clock16Regular,
   Copy16Regular,
   Flash16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   candidateTimeZones,

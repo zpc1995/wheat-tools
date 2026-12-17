@@ -1,4 +1,4 @@
-import { CubeMultipleRegular } from '@fluentui/react-icons';
+import { CubeMultipleRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

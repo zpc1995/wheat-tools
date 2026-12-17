@@ -17,7 +17,7 @@ import {
   tokens,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowSwap16Regular,
   BookLetter20Regular,
@@ -26,7 +26,7 @@ import {
   Copy16Regular,
   DocumentText16Regular,
   LocalLanguage16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import {
   NATO_DIGITS,
   NATO_LETTERS,
@@ -499,7 +499,7 @@ export function NatoAlphabetTool() {
           </div>
 
           <div className={`wt-surface__body ${styles.body}`}>
-            <div className={styles.tableScroll}>
+            <div className={styles.tableScroll} role="region" aria-label="北约音标字母表">
               <table className={styles.table}>
                 <thead>
                   <tr>

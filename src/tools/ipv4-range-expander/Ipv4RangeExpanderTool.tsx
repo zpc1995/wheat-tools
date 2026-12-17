@@ -12,8 +12,8 @@ import {
   Text,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
-import { CheckmarkRegular, CopyRegular, WarningRegular } from '@fluentui/react-icons';
+} from '@ui';
+import { CheckmarkRegular, CopyRegular, WarningRegular } from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   MAX_INPUT_LINES,
@@ -114,7 +114,7 @@ const useStyles = makeStyles({
 function BlockTable({ blocks }: { blocks: CidrBlock[] }) {
   const styles = useStyles();
   return (
-    <div className={styles.scroll}>
+    <div className={styles.scroll} role="region" aria-label="CIDR 分块表">
       <table className={styles.table}>
         <thead>
           <tr>
@@ -275,7 +275,7 @@ export function Ipv4RangeExpanderTool() {
                   </Button>
                 </div>
 
-                <div className={styles.scroll}>
+                <div className={styles.scroll} role="region" aria-label="输入范围与最小 CIDR 集合对照表">
                   <table className={styles.table}>
                     <thead>
                       <tr>

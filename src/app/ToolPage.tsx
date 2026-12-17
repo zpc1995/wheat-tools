@@ -7,7 +7,7 @@ import {
   Text,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import { Link, useNavigate } from 'react-router-dom';
 import { getTool } from '../tools/registry';
 import { ToolLoading } from './ToolLoading';

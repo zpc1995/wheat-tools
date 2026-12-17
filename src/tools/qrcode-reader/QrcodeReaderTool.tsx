@@ -16,7 +16,7 @@ import {
   Toaster,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowUpload16Regular,
   QrCodeRegular,
@@ -25,7 +25,7 @@ import {
   Copy16Regular,
   DocumentText16Regular,
   Warning16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import { JsonTree, type JsonValue } from '../json-formatter/JsonTree';
 import {

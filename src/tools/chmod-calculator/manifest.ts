@@ -1,4 +1,4 @@
-import { ShieldKeyholeRegular } from '@fluentui/react-icons';
+import { ShieldKeyholeRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

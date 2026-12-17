@@ -10,13 +10,13 @@ import {
   Text,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   CheckmarkRegular,
   CopyRegular,
   DismissCircleRegular,
   WarningRegular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   MAX_BATCH_LINES,

@@ -11,13 +11,13 @@ import {
   Text,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowCounterclockwiseRegular,
   CheckmarkRegular,
   CopyRegular,
   DeleteRegular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import {
   CONSTANT_NAMES,

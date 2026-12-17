@@ -13,7 +13,7 @@ import {
   Tooltip,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowSwap16Regular,
   Broom16Regular,
@@ -22,7 +22,7 @@ import {
   DocumentText16Regular,
   Settings16Regular,
   Warning16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { useCallback, useMemo, useState } from 'react';
 import { MAPPING_NOTES, jsonToToml, tomlToJson } from './tomlJsonUtils';
 

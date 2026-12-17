@@ -1,4 +1,4 @@
-import { PasswordRegular } from '@fluentui/react-icons';
+import { PasswordRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

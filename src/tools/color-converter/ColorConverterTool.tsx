@@ -13,12 +13,12 @@ import {
   Toaster,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   Checkmark16Regular,
   Color16Regular,
   Copy16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import { ListFilter, NoMatches, matchesQuery } from '../../components/ListFilter';
 import {

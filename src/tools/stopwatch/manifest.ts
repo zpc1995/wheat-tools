@@ -1,4 +1,4 @@
-import { TimerRegular } from '@fluentui/react-icons';
+import { TimerRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

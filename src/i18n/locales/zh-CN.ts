@@ -28,7 +28,6 @@ export const zhCN = {
     themeSystem: '跟随系统',
     themeLight: '浅色',
     themeDark: '深色',
-    designSpec: '设计规范：Fluent 2',
     language: '界面语言',
     switchLanguage: '切换语言',
     github: '在 GitHub 上查看源码',

@@ -28,7 +28,6 @@ export const enUS: Dictionary = {
     themeSystem: 'Follow system',
     themeLight: 'Light',
     themeDark: 'Dark',
-    designSpec: 'Design system: Fluent 2',
     language: 'Interface language',
     switchLanguage: 'Change language',
     github: 'View the source on GitHub',

@@ -6,8 +6,8 @@ import {
   Text,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
-import { CopyRegular } from '@fluentui/react-icons';
+} from '@ui';
+import { CopyRegular } from '@ui';
 import { useCallback, useMemo, useState } from 'react';
 import {
   EMOJI,

@@ -1,4 +1,4 @@
-import { IncognitoRegular } from '@fluentui/react-icons';
+import { IncognitoRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

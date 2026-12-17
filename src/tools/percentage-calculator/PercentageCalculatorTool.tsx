@@ -10,7 +10,7 @@ import {
   Text,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   AddSubtractCircle16Regular,
   ArrowRepeatAll16Regular,
@@ -22,7 +22,7 @@ import {
   ScaleFit16Regular,
   Scales16Regular,
   TagPercent16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import {
   FORMULAS,
   RATIO_UNIT_LABEL,

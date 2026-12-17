@@ -11,14 +11,14 @@ import {
   Tooltip,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowClockwiseRegular,
   CheckmarkCircleRegular,
   CopyRegular,
   DismissCircleRegular,
   ShieldCheckmarkRegular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import { readBattery, readDeviceEnvironment, readOrigin } from './deviceProbe';
 import {

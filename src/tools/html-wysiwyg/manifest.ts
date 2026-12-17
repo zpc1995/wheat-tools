@@ -1,4 +1,4 @@
-import { CodeBlockEditRegular } from '@fluentui/react-icons';
+import { CodeBlockEditRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

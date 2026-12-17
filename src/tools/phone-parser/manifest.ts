@@ -1,4 +1,4 @@
-import { PhoneRegular } from '@fluentui/react-icons';
+import { PhoneRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

@@ -17,8 +17,8 @@ import {
   tokens,
   useId,
   useToastController,
-} from '@fluentui/react-components';
-import { Checkmark16Regular, Copy16Regular, PhoneRegular } from '@fluentui/react-icons';
+} from '@ui';
+import { Checkmark16Regular, Copy16Regular, PhoneRegular } from '@ui';
 import { useCallback, useMemo, useState } from 'react';
 import { copyText } from '../json-formatter/jsonUtils';
 import {

@@ -21,7 +21,7 @@ import {
   ToastTitle,
   Toaster,
   type SelectTabData,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowDownload16Regular,
   ArrowSync16Regular,
@@ -32,7 +32,7 @@ import {
   Star16Filled,
   Star16Regular,
   TagRegular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   RANDOM_BYTES,

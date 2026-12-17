@@ -1,4 +1,4 @@
-import { BookOpenRegular } from '@fluentui/react-icons';
+import { BookOpenRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

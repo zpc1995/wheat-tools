@@ -9,7 +9,7 @@ import {
   Textarea,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   DismissRegular,
   EyeOffRegular,
@@ -17,7 +17,7 @@ import {
   InfoRegular,
   ShieldRegular,
   WarningRegular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { useMemo, useState } from 'react';
 import {
   CHAR_CLASS_LABELS,

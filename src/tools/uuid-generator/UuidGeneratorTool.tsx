@@ -18,7 +18,7 @@ import {
   type SelectTabData,
   Tab,
   TabList,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowDownload16Regular,
   ArrowSync16Regular,
@@ -30,7 +30,7 @@ import {
   Key16Regular,
   Star16Filled,
   Star16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import {
   UUID_FORMAT_LABELS,
   formatTime,

@@ -1,4 +1,4 @@
-import { VideoProhibitedRegular } from '@fluentui/react-icons';
+import { VideoProhibitedRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

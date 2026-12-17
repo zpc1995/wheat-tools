@@ -19,7 +19,7 @@ import {
   Toaster,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   Add16Regular,
   Checkmark16Regular,
@@ -28,7 +28,7 @@ import {
   Filter16Regular,
   Link16Regular,
   Warning16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import {
   DEFAULT_BUILD_OPTIONS,

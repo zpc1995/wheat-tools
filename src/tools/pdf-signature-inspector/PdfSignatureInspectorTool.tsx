@@ -10,7 +10,7 @@ import {
   Text,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   ArrowUploadRegular,
   BroomRegular,
@@ -18,7 +18,7 @@ import {
   DocumentPdfRegular,
   ShieldQuestionRegular,
   WarningRegular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../../i18n';
 import {

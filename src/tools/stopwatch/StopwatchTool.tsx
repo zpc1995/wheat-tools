@@ -7,7 +7,7 @@ import {
   Tooltip,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   AddRegular,
   ArrowCounterclockwiseRegular,
@@ -15,7 +15,7 @@ import {
   PauseRegular,
   PlayRegular,
   StarFilled,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../../i18n';
 import {

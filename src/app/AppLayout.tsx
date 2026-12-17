@@ -140,11 +140,11 @@ export function AppLayout() {
 
   return (
     <SidebarContext.Provider value={sidebar}>
-      {/* Height-constrained flex column. This element is required: the app is
-          mounted inside FluentProvider, whose wrapper is `display: block`, so
-          without an explicit flex parent the `flex: 1 1 auto` on `.wt-body` had
-          no effect — the body grew to its full content height and both panes
-          scrolled with the document instead of on their own. */}
+      {/* Height-constrained flex column. This element is required: `#root`
+          has no flex layout of its own, so without an explicit flex parent the
+          `flex: 1 1 auto` on `.wt-body` has no effect — the body grows to its
+          full content height and both panes scroll with the document instead of
+          on their own. */}
       <div className="wt-app">
         <AppHeader />
 

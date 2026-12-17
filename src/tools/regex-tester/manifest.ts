@@ -1,4 +1,4 @@
-import { BracesRegular } from '@fluentui/react-icons';
+import { BracesRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

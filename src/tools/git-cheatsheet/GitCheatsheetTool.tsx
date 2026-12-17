@@ -18,14 +18,14 @@ import {
   tokens,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   BookOpenRegular,
   Checkmark16Regular,
   Copy16Regular,
   ShieldCheckmark16Regular,
   Warning16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import { ListFilter, NoMatches } from '../../components/ListFilter';
 import {

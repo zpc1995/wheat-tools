@@ -25,7 +25,27 @@ const compiled = ts.transpileModule(
 ).outputText;
 
 mkdirSync('.verify', { recursive: true });
-writeFileSync('.verify/ListFilter.mjs', compiled);
+// The component imports its UI primitives through the `@ui` alias, which Node's
+// resolver does not know. This check only exercises the pure matching helpers,
+// so a tiny stub stands in for the rendering layer.
+writeFileSync(
+  '.verify/ui-filter-stub.mjs',
+  [
+    'export const Button = () => null;',
+    'export const Caption1 = () => null;',
+    'export const Input = () => null;',
+    'export const Tooltip = () => null;',
+    'export const Dismiss16Regular = () => null;',
+    'export const Search16Regular = () => null;',
+    'export const makeStyles = () => () => ({});',
+    "export const tokens = new Proxy({}, { get: (_t, key) => 'var(--' + String(key) + ')' });",
+    '',
+  ].join('\n'),
+);
+writeFileSync(
+  '.verify/ListFilter.mjs',
+  compiled.split("'@ui'").join("'./ui-filter-stub.mjs'"),
+);
 const M = await import(pathToFileURL('.verify/ListFilter.mjs').href);
 
 let passed = 0;

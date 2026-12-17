@@ -1,4 +1,4 @@
-import { BranchCompareRegular } from '@fluentui/react-icons';
+import { BranchCompareRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

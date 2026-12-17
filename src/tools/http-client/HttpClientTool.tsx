@@ -21,7 +21,7 @@ import {
   Toaster,
   useId,
   useToastController,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   Add16Regular,
   ArrowClockwise16Regular,
@@ -32,7 +32,7 @@ import {
   Globe16Regular,
   Send16Regular,
   Warning16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { copyText } from '../json-formatter/jsonUtils';
 import { JsonTree, type JsonValue } from '../json-formatter/JsonTree';
 import {

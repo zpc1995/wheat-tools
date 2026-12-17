@@ -1,4 +1,4 @@
-import { ConvertRangeRegular } from '@fluentui/react-icons';
+import { ConvertRangeRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {

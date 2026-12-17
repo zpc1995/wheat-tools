@@ -2,7 +2,7 @@ import { memo, useCallback, useMemo, useState, type ReactNode } from 'react';
 import {
   ChevronDown16Regular,
   ChevronRight16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 
 /** Any value that can appear inside parsed JSON. */
 export type JsonValue =

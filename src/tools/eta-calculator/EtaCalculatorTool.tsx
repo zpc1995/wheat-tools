@@ -12,13 +12,13 @@ import {
   Text,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   Clock16Regular,
   DataTrending16Regular,
   History16Regular,
   Hourglass16Regular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import {
   INPUT_UNITS,
   UNIT_LABEL,

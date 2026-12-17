@@ -12,7 +12,7 @@ import {
   Tooltip,
   makeStyles,
   tokens,
-} from '@fluentui/react-components';
+} from '@ui';
 import {
   BeakerRegular,
   BroomRegular,
@@ -21,7 +21,7 @@ import {
   CopyRegular,
   DocumentTextRegular,
   WarningRegular,
-} from '@fluentui/react-icons';
+} from '@ui';
 import { useCallback, useMemo, useState } from 'react';
 import {
   SAMPLE_MARKDOWN,

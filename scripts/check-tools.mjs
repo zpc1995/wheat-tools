@@ -260,7 +260,7 @@ try {
       const cards = [...document.querySelectorAll('.wt-tool-card')];
       const card = cards[${index}];
       if (!card) return null;
-      const title = card.querySelector('.fui-Subtitle1')?.textContent ?? '';
+      const title = card.querySelector('.ui-subtitle1')?.textContent ?? '';
       (card.querySelector('.wt-tool-card__link') ?? card).click();
       return title;
     })()`);

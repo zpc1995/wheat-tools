@@ -96,16 +96,11 @@ body {
     display: none;
   }
 
-  /* Two classes deep so this outranks the single atomic class Fluent's Button
-     injects at runtime; a one-class rule here lost to it. */
-  .wt-header .wt-header__spec {
-    display: none;
-  }
 }
 
 /* App root: the flex column that makes `.wt-body` height-constrained. Required
-   because the mount point (FluentProvider's wrapper) is `display: block`; see
-   AppLayout for the full explanation. */
+   because the mount point has no flex layout; see AppLayout for the full
+   explanation. */
 .wt-app {
   display: flex;
   flex-direction: column;
@@ -146,10 +141,8 @@ body {
 
 
 /* The rail toggle is available at every width; only its effect differs. Its
-   `display` is intentionally not set here — Fluent's runtime-injected Button
-   styles are appended after this file and win on equal specificity, so a
-   `display: none` here silently did nothing. Visibility is controlled by not
-   rendering it at all, or by the rules below, never by fighting that ordering. */
+   `display` is intentionally controlled by rendering / the rules below, never
+   by a blanket override here. */
 .wt-scrim {
   display: none;
 }
@@ -247,7 +240,7 @@ body {
   font-size: 46px;
 }
 
-/* Launcher grid — Fluent 2 card grid, fluid down to a single column. */
+/* Launcher grid — soft raised cards, fluid down to a single column. */
 .wt-category-chips {
   display: flex;
   flex-wrap: wrap;
@@ -417,8 +410,7 @@ body {
 }
 
 /* The search box is recessed into the surface, matching the raised cards.
-   The wrapper owns the inset: Fluent's Input does not forward its `className`
-   to the rendered root, so styling the Input directly silently did nothing. */
+   The wrapper owns flex sizing and the `.ui-input` root inside owns the field. */
 .wt-search-field {
   display: flex;
   border-radius: 16px;
@@ -426,7 +418,7 @@ body {
   box-shadow: var(--wt-inset-shadow);
 }
 
-.wt-search-field .fui-Input {
+.wt-search-field .ui-input {
   flex: 1 1 auto;
   min-width: 0;
   background-color: transparent !important;
@@ -435,7 +427,7 @@ body {
   outline: none;
 }
 
-.wt-search-field .fui-Input__field {
+.wt-search-field .ui-input__field {
   background-color: transparent !important;
 }
 

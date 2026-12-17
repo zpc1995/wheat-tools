@@ -1,4 +1,4 @@
-import { KeyMultipleRegular } from '@fluentui/react-icons';
+import { KeyMultipleRegular } from '@ui';
 import type { ToolManifest } from '../types';
 
 export const manifest: ToolManifest = {
