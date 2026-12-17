@@ -57,6 +57,7 @@ export const enUS: Dictionary = {
     clearSearch: 'Clear search',
     searchLabel: 'Search tools',
     countOf: '{shown} / {total}',
+    allCategories: 'All',
     countTotal: '{total} tools',
     addFavorite: 'Add to favourites',
     removeFavorite: 'Remove from favourites',

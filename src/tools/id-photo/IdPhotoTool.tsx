@@ -302,6 +302,19 @@ const useStyles = makeStyles({
     display: 'flex',
     flexDirection: 'column',
     gap: '6px',
+    paddingTop: '6px',
+  },
+  boundary: {
+    border: `1px solid ${tokens.colorNeutralStroke2}`,
+    borderRadius: '6px',
+    padding: '8px 12px',
+    backgroundColor: tokens.colorNeutralBackground2,
+  },
+  boundarySummary: {
+    cursor: 'pointer',
+    fontWeight: 600,
+    fontSize: '12px',
+    color: tokens.colorNeutralForeground2,
   },
   noteList: {
     margin: 0,
@@ -1100,17 +1113,18 @@ export function IdPhotoTool() {
           </Button>
         </div>
 
-        <MessageBar intent="info">
-          <MessageBarBody>
-            <MessageBarTitle>能力边界与隐私</MessageBarTitle>
-            <div className={styles.notes}>
-              <span>{CAPABILITY_NOTE}</span>
-              <span>{PRIVACY_NOTE}</span>
-              <span>{NO_RETOUCH_NOTE}</span>
-              <span>{SIZE_DISCLAIMER}</span>
-            </div>
-          </MessageBarBody>
-        </MessageBar>
+        {/* Collapsed by default so the image picker is in the first screen.
+            The hero description above already states the tool's purpose and its
+            main limitation; the full boundaries stay one click away. */}
+        <details className={styles.boundary}>
+          <summary className={styles.boundarySummary}>能力边界与隐私</summary>
+          <div className={styles.notes}>
+            <span>{CAPABILITY_NOTE}</span>
+            <span>{PRIVACY_NOTE}</span>
+            <span>{NO_RETOUCH_NOTE}</span>
+            <span>{SIZE_DISCLAIMER}</span>
+          </div>
+        </details>
 
         {error && (
           <MessageBar intent="error">

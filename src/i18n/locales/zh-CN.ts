@@ -55,6 +55,7 @@ export const zhCN = {
     clearSearch: '清空搜索',
     searchLabel: '搜索工具',
     countOf: '{shown} / {total}',
+    allCategories: '全部',
     countTotal: '{total} 个工具',
     addFavorite: '收藏',
     removeFavorite: '取消收藏',

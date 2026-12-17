@@ -226,6 +226,12 @@ body {
 }
 
 /* Launcher grid — Fluent 2 card grid, fluid down to a single column. */
+.wt-category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .wt-tool-grid {
   display: grid;
   gap: 16px;

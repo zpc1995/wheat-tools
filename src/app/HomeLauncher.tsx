@@ -23,6 +23,7 @@ import { useI18n } from '../i18n';
 import { localiseManifest } from '../i18n/manifest';
 import { tools } from '../tools/registry';
 import { useUsage } from '../tools/usage';
+import { ASSIGNABLE_CATEGORIES, type ToolCategory } from '../tools/categories';
 import type { RegisteredTool } from '../tools/types';
 
 const useStyles = makeStyles({
@@ -139,6 +140,7 @@ function ToolCard({ tool }: { tool: RegisteredTool }) {
 export function HomeLauncher() {
   const styles = useStyles();
   const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<ToolCategory | 'all'>('all');
   const searchRef = useRef<HTMLInputElement>(null);
   const { t } = useI18n();
 
@@ -160,8 +162,10 @@ export function HomeLauncher() {
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    if (!needle) return tools;
-    return tools.filter((tool) =>
+    const inCategory = (tool: (typeof tools)[number]) =>
+      category === 'all' || tool.resolvedCategory === category;
+    if (!needle) return tools.filter(inCategory);
+    return tools.filter((tool) => inCategory(tool) &&
       // Search both languages' metadata: someone may type an English word
       // while the interface is Chinese, or the reverse.
       [
@@ -181,7 +185,15 @@ export function HomeLauncher() {
         .toLowerCase()
         .includes(needle),
     );
-  }, [query]);
+  }, [query, category]);
+
+  const categoryCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const tool of tools) {
+      counts.set(tool.resolvedCategory, (counts.get(tool.resolvedCategory) ?? 0) + 1);
+    }
+    return counts;
+  }, []);
 
   return (
     <div className="wt-page">
@@ -222,14 +234,41 @@ export function HomeLauncher() {
         </Caption1>
       </div>
 
+      <div className="wt-category-chips" role="group" aria-label={t('launcher.allCategories')}>
+        <Button
+          size="small"
+          appearance={category === 'all' ? 'primary' : 'secondary'}
+          aria-pressed={category === 'all'}
+          onClick={() => setCategory('all')}
+        >
+          {t('launcher.allCategories')} {tools.length}
+        </Button>
+        {ASSIGNABLE_CATEGORIES.filter((item) => (categoryCounts.get(item.id) ?? 0) > 0).map((item) => (
+          <Button
+            key={item.id}
+            size="small"
+            appearance={category === item.id ? 'primary' : 'secondary'}
+            aria-pressed={category === item.id}
+            onClick={() => setCategory(item.id)}
+          >
+            {t(`categories.${item.id}` as never)} {categoryCounts.get(item.id) ?? 0}
+          </Button>
+        ))}
+      </div>
+
       {filtered.length === 0 ? (
         <div className={styles.emptyState}>
           <Wrench24Filled />
           <Subtitle1 as="h2">{t('launcher.noMatch')}</Subtitle1>
           <Text>{t('launcher.noMatchHint')}</Text>
-          <Button appearance="secondary" onClick={() => setQuery('')}>
+          <Button appearance="secondary" onClick={() => setQuery('')} disabled={query === ''}>
             {t('launcher.clearSearch')}
           </Button>
+          {category !== 'all' && (
+            <Button appearance="secondary" onClick={() => setCategory('all')}>
+              {t('launcher.allCategories')}
+            </Button>
+          )}
         </div>
       ) : (
         <div className="wt-tool-grid">
