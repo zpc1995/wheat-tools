@@ -7,6 +7,7 @@
  */
 export * from './styling';
 export * from './primitives';
+export * from './tooltip';
 export * from './forms';
 export * from './overlays';
 export * from './icons';

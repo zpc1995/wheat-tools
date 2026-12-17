@@ -414,6 +414,7 @@ export function PasswordGeneratorTool() {
                     长度：{options.length}
                   </Caption1>
                   <Slider
+                    aria-label="密码长度（字符数）"
                     min={4}
                     max={128}
                     value={options.length}
@@ -472,6 +473,7 @@ export function PasswordGeneratorTool() {
                     单词数量：{phraseOptions.words}
                   </Caption1>
                   <Slider
+                    aria-label="单词数量"
                     min={2}
                     max={12}
                     value={phraseOptions.words}

@@ -524,6 +524,7 @@ export function ImageTool() {
                     </Caption1>
                     <div style={{ flex: '1 1 260px', minWidth: 200 }}>
                       <Slider
+                        aria-label="图片质量（百分比）"
                         min={10}
                         max={100}
                         value={Math.round(options.quality * 100)}

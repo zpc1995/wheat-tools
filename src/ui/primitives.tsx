@@ -13,16 +13,12 @@
  * a caller-provided `className` last so local overrides keep working.
  */
 import {
-  Children,
-  cloneElement,
   createElement,
-  isValidElement,
   type AnchorHTMLAttributes,
   type ButtonHTMLAttributes,
   type CSSProperties,
   type HTMLAttributes,
   type MouseEventHandler,
-  type ReactElement,
   type ReactNode,
 } from 'react';
 import { CircleCheck, CircleX, Info, TriangleAlert } from 'lucide-react';
@@ -1801,99 +1797,4 @@ export function MessageBarActions({
       {containerAction}
     </div>
   );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Tooltip                                                                    */
-/* -------------------------------------------------------------------------- */
-
-export type TooltipRelationship = 'label' | 'description' | 'inaccessible';
-
-export interface TooltipProps {
-  /** Tooltip text (or node whose text is used as the accessible label). */
-  content: ReactNode;
-  /**
-   * `label` names an icon-only trigger via `aria-label`; `description` only
-   * adds the native `title` hint. `inaccessible` leaves the trigger untouched.
-   */
-  relationship?: TooltipRelationship;
-  withArrow?: boolean;
-  appearance?: 'normal' | 'inverted';
-  positioning?: unknown;
-  showDelay?: number;
-  hideDelay?: number;
-  visible?: boolean;
-  mountNode?: unknown;
-  onVisibleChange?: (...args: any[]) => void;
-  children?: ReactNode;
-}
-
-/** Best-effort text extraction from tooltip content (string, number or JSX). */
-function tooltipText(node: ReactNode): string {
-  if (node === null || node === undefined || typeof node === 'boolean') return '';
-  if (typeof node === 'string') return node.trim();
-  if (typeof node === 'number') return String(node);
-  if (Array.isArray(node)) {
-    return node
-      .map((child) => tooltipText(child))
-      .filter((part) => part !== '')
-      .join(' ');
-  }
-  if (isValidElement(node)) {
-    const props = node.props as { children?: ReactNode; title?: string; 'aria-label'?: string };
-    const text = tooltipText(props.children);
-    if (text) return text;
-    if (typeof props.title === 'string') return props.title.trim();
-    if (typeof props['aria-label'] === 'string') return props['aria-label'].trim();
-  }
-  return '';
-}
-
-/**
- * Accessible tooltip without a wrapper element.
- *
- * A wrapper would break flex/grid layouts throughout the tools (many tooltips
- * sit directly inside toolbar rows or wrap `Badge`/icon nodes), so this clones
- * the single child instead and feeds the native `title` attribute for the
- * visual hint. Refs and the child's element type are preserved by
- * `cloneElement`; the child's existing `aria-label`/`title` are never
- * overwritten.
- */
-export function Tooltip({ content, relationship = 'label', children }: TooltipProps) {
-  const items = Children.toArray(children);
-  if (items.length !== 1 || !isValidElement(items[0])) {
-    return <>{children}</>;
-  }
-  // Keep the original element when possible so its key is untouched; when the
-  // child arrived as a one-element array/fragment, fall back to the flattened
-  // child instead of letting `Children.only` throw.
-  const onlyChild = Children.only(isValidElement(children) ? children : items[0]);
-  if (!isValidElement(onlyChild)) {
-    return <>{children}</>;
-  }
-  if (relationship === 'inaccessible') {
-    return onlyChild;
-  }
-
-  const child = onlyChild as ReactElement<Record<string, unknown>>;
-  const text = tooltipText(content);
-  if (!text) return child;
-
-  const existing = child.props;
-  const nextProps: Record<string, unknown> = {};
-  if (relationship === 'label') {
-    if (!existing['aria-label'] && !existing['aria-labelledby']) {
-      nextProps['aria-label'] = text;
-    }
-    if (existing.title === undefined) {
-      nextProps.title = text;
-    }
-  } else if (relationship === 'description') {
-    if (existing.title === undefined) {
-      nextProps.title = text;
-    }
-  }
-
-  if (Object.keys(nextProps).length === 0) return child;
-  return cloneElement(child, nextProps as Partial<Record<string, unknown>>);
 }
