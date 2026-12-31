@@ -123,6 +123,17 @@
 
 纯静态站点，没有后端、没有数据库、不需要 Service Worker。
 
+### 自动部署到服务器（GitHub Actions）
+
+推送 `v*` tag 后，Release workflow 会运行检查、构建并生成
+`wheat-tools-<tag>.zip`；成功后 `.github/workflows/deploy-server.yml` 自动下载该
+zip，通过 rsync 同步到服务器 `/srv/www/htdocs`，并校验线上入口脚本。
+
+首次部署需要在服务器创建 SSH 账号、在仓库配置 Secrets，步骤如下：
+[deploy/server-deploy.md](deploy/server-deploy.md)。
+
+### 手动部署
+
 ```bash
 pnpm install
 pnpm build              # 产物在 dist/

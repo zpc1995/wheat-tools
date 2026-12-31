@@ -1,0 +1,158 @@
+name: Deploy to server
+
+# 自动把构建产物同步到自托管服务器（/srv/www/htdocs）。
+#
+# 触发链：
+#   1. 推送 v* tag → Release workflow 跑逻辑检查、构建并生成
+#      wheat-tools-<tag>.zip 附件；
+#   2. 该 Release workflow 成功结束后，本 workflow 自动下载对应附件并
+#      rsync 到服务器。
+#
+# 也可以从 Actions 页手动运行（workflow_dispatch），部署任意已有 Release；
+# tag 留空时使用最新 Release。两步分开的好处：生产只会收到通过检查并已
+# 打包的发布产物，不需要在部署机上重复构建。
+#
+# 服务器账号、目录与 Secrets 配置见 deploy/server-deploy.md。
+on:
+  workflow_run:
+    workflows: ["Release"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '要部署的 Release tag（例如 v0.11.0；留空则用最新 Release）'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+# 同一时间只允许一个部署，排队而不是取消，避免半发布状态。
+concurrency:
+  group: deploy-server
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # 手动触发时总是执行；Release 自动触发时要求成功且分支/标签以 v 开头
+    # （Release workflow 也支持手动运行，那种 run 的 head_branch 是 main，
+    #   不自动部署，需要部署时手动执行本 workflow）。
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       startsWith(github.event.workflow_run.head_branch, 'v'))
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://wheat.chat/
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+      DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+      DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+      DEPLOY_SITE_URL: ${{ secrets.DEPLOY_SITE_URL }}
+    steps:
+      - name: Resolve release tag
+        id: tag
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            TAG="${INPUT_TAG:-}"
+          else
+            TAG="${HEAD_BRANCH:-}"
+          fi
+          if [ -z "$TAG" ]; then
+            TAG="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
+          fi
+          case "$TAG" in
+            v*) ;;
+            *) echo "::error::tag 必须以 v 开头（收到：$TAG）"; exit 1 ;;
+          esac
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "准备部署 $TAG"
+
+      - name: Download and unpack release build
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p release site
+          gh release download "$TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "wheat-tools-${TAG}.zip" \
+            --dir release
+          unzip -q "release/wheat-tools-${TAG}.zip" -d site
+          test -f site/index.html
+          test -d site/assets
+          echo "解包 $(du -sh site | cut -f1)：$(find site -type f | wc -l) 个文件"
+
+      - name: Validate deploy secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=0
+          for name in DEPLOY_HOST DEPLOY_USER DEPLOY_PATH DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::缺少仓库 Secret：$name（配置步骤见 deploy/server-deploy.md）"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then exit 1; fi
+
+      - name: Configure SSH
+        run: |
+          set -euo pipefail
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$HOME/.ssh/wheat_deploy"
+          chmod 600 "$HOME/.ssh/wheat_deploy"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/wheat_known_hosts"
+          chmod 644 "$HOME/.ssh/wheat_known_hosts"
+          PORT="${DEPLOY_PORT:-22}"
+          ssh -i "$HOME/.ssh/wheat_deploy" -p "$PORT" \
+            -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/wheat_known_hosts" \
+            -o BatchMode=yes -o ConnectTimeout=15 \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            'echo "SSH 连接成功：$(whoami)@$(hostname)"'
+
+      - name: Sync site to server
+        run: |
+          set -euo pipefail
+          PORT="${DEPLOY_PORT:-22}"
+          # 仅清理构建产物里已不存在的旧文件；显式保留：
+          #   WW_verify_*        - 域名/平台验证文件
+          #   .well-known/       - ACME / 其他验证目录
+          #   wheat-tools-*.zip  - 服务器上已有的发布包（可手动删除旧包）
+          rsync -az --delete --delay-updates --chmod=D755,F644 --stats \
+            --exclude 'WW_verify_*' \
+            --exclude '.well-known/' \
+            --exclude 'wheat-tools-*.zip' \
+            -e "ssh -i $HOME/.ssh/wheat_deploy -p ${PORT} -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/wheat_known_hosts -o BatchMode=yes" \
+            site/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/"
+          echo "已同步到 ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}"
+
+      - name: Verify live site
+        if: env.DEPLOY_SITE_URL != ''
+        run: |
+          set -euo pipefail
+          ENTRY="$(grep -oE 'assets/index-[A-Za-z0-9_-]+\.js' site/index.html | head -1 || true)"
+          if [ -z "$ENTRY" ]; then
+            echo "::error::无法从 index.html 解析入口脚本"
+            exit 1
+          fi
+          for attempt in $(seq 1 15); do
+            if curl -fsS --max-time 10 "$DEPLOY_SITE_URL" | grep -q "$ENTRY"; then
+              echo "线上已切换到 $ENTRY"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::线上页面在 45 秒内未切换到 $ENTRY，请检查 nginx 根目录、缓存或 DNS"
+          exit 1
