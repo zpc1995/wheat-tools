@@ -48,7 +48,7 @@ const SAMPLE_JSON = `{
   "private": true,
   "toolbox": {
     "framework": "React + Vite",
-    "design": "Soft Neumorphism",
+    "design": "Bento",
     "tools": [
       { "id": "json-formatter", "name": "JSON 格式化", "ready": true },
       { "id": "uuid-generator", "name": "UUID 生成器", "ready": true }

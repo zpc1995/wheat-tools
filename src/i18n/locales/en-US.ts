@@ -11,9 +11,7 @@ export const enUS: Dictionary = {
   app: {
     name: 'wheat tools',
     subtitle: '麦工具',
-    tagline: 'A small collection of browser-only developer tools',
-    builtWith: 'Built with DeepSeek Harness 0.2.0-rc.2',
-    builtWithShort: 'DeepSeek Harness 0.2.0-rc.2',
+    tagline: 'A small collection of browser tools',
   },
 
   header: {
@@ -41,15 +39,13 @@ export const enUS: Dictionary = {
     localStorageNote: 'Saved locally · never uploaded',
     localStorageHint:
       'Usage counts and favourites are stored in this browser (localStorage) and never uploaded',
-    commonEmpty: 'Tools you open will appear here, ranked by how often you use them.',
-    favoriteEmpty: 'Use the star on a tool card to add it here.',
     ariaLabel: 'Tool navigation',
   },
 
   launcher: {
     title: 'Toolbox',
     subtitle:
-      '{count} standalone tools. Everything runs locally in the browser, except the public IP lookup, which calls a third-party API.',
+      '{count} small tools for everyday work. Everything except the public-IP lookup runs in your browser — nothing is uploaded.',
     searchPlaceholder: 'Search tools…',
     noMatch: 'No matching tools',
     noMatchHint: 'Try a tool name or a word from its description, or clear the search to see everything.',
@@ -63,11 +59,9 @@ export const enUS: Dictionary = {
   },
 
   toolPage: {
-    backToLauncher: 'All tools',
     notFound: 'Tool “{id}” not found',
     notFoundHint: 'It may have been removed, or the link may be wrong.',
     back: 'Back to the toolbox',
-    version: 'v{version}',
     contentNotTranslated:
       'This tool’s content is currently Chinese-only. The interface and the tool description are translated; the text inside the tool is still being filled in.',
     loading: 'Loading “{name}”…',

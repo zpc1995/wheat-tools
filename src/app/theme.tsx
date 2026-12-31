@@ -3,9 +3,9 @@ import { useEffect, type ReactNode } from 'react';
 /**
  * Theme shell for the local UI kit.
  *
- * The toolbox is light-only: the soft-plastic look is built from raised and
- * inset shadows on a cool grey ground, and a dark counterpart would need every
- * shadow redesigned rather than inverted. `data-theme` stays stamped on the
+ * The toolbox is light-only: the Bento look is built from white cards, pastel
+ * fills and hairlines on a cool grey ground; a dark counterpart would need its
+ * own contrast pass rather than an inversion. `data-theme` stays stamped on the
  * document so checks and stylesheets can read the rendered mode.
  *
  * There is no provider component from a component library any more. The CSS

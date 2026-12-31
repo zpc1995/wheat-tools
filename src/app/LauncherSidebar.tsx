@@ -98,23 +98,24 @@ const useStyles = makeStyles({
     alignItems: 'center',
     gap: '6px',
     width: '100%',
-    padding: '6px 8px',
+    padding: '7px 10px',
     border: 'none',
     borderRadius: '10px',
     background: 'transparent',
-    color: tokens.colorNeutralForeground3,
+    color: '#8E8E93',
     cursor: 'pointer',
     font: 'inherit',
+    fontSize: '11px',
     textAlign: 'left',
     ':hover': {
-      backgroundColor: tokens.colorSubtleBackgroundHover,
-      color: tokens.colorNeutralForeground1,
+      backgroundColor: '#F5F5F7',
+      color: '#3A3A3C',
     },
   },
   sectionTitle: {
     flex: '1 1 auto',
     fontWeight: 600,
-    letterSpacing: '0.02em',
+    letterSpacing: '0.06em',
   },
   list: {
     display: 'flex',
@@ -133,14 +134,14 @@ const useStyles = makeStyles({
     border: 'none',
     borderRadius: '10px',
     background: 'transparent',
-    color: tokens.colorNeutralForeground2,
+    color: '#3A3A3C',
     cursor: 'pointer',
     font: 'inherit',
     fontSize: '13px',
     textAlign: 'left',
     ':hover': {
-      backgroundColor: tokens.colorSubtleBackgroundHover,
-      color: tokens.colorNeutralForeground1,
+      backgroundColor: '#F5F5F7',
+      color: '#1D1D1F',
     },
     ':focus-visible': {
       outline: `2px solid ${tokens.colorStrokeFocus2}`,
@@ -148,11 +149,10 @@ const useStyles = makeStyles({
     },
   },
   itemActive: {
-    backgroundColor: 'transparent',
-    color: '#3D4DFF',
+    backgroundColor: '#F2F2F7',
+    color: '#1D1D1F',
     fontWeight: 700,
-    boxShadow:
-      'inset 3px 3px 7px rgba(163, 177, 198, 0.5), inset -3px -3px 7px rgba(255, 255, 255, 0.85)',
+    boxShadow: 'none',
   },
   /* Anchor variant of `item`, used by the always-present home entry. */
   itemLink: {
@@ -163,20 +163,20 @@ const useStyles = makeStyles({
     alignItems: 'center',
     gap: '8px',
     width: '100%',
-    padding: '9px 10px',
-    marginBottom: '4px',
+    padding: '8px 10px',
+    marginBottom: '2px',
     border: 'none',
     borderRadius: '10px',
     background: 'transparent',
-    color: tokens.colorNeutralForeground2,
+    color: '#3A3A3C',
     cursor: 'pointer',
     font: 'inherit',
     fontSize: '13px',
     textAlign: 'left',
     textDecoration: 'none',
     ':hover': {
-      backgroundColor: tokens.colorSubtleBackgroundHover,
-      color: tokens.colorNeutralForeground1,
+      backgroundColor: '#F5F5F7',
+      color: '#1D1D1F',
     },
     ':focus-visible': {
       outline: `2px solid ${tokens.colorStrokeFocus2}`,
@@ -185,28 +185,28 @@ const useStyles = makeStyles({
   },
   homeIcon: {
     flex: 'none',
-    color: tokens.colorBrandForeground1,
+    color: '#FF9F0A',
   },
   groupsHead: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: '8px',
-    padding: '0 6px',
-    marginTop: '4px',
+    padding: '0 10px',
+    marginTop: '8px',
   },
   groupsToggle: {
     border: 'none',
     background: 'transparent',
-    color: tokens.colorBrandForeground1,
+    color: '#6E6E73',
     cursor: 'pointer',
     font: 'inherit',
-    fontSize: '12px',
+    fontSize: '11px',
     padding: '2px 4px',
-    borderRadius: '4px',
+    borderRadius: '6px',
     ':hover': {
-      backgroundColor: tokens.colorSubtleBackgroundHover,
-      textDecoration: 'underline',
+      backgroundColor: '#F5F5F7',
+      color: '#1D1D1F',
     },
     ':focus-visible': {
       outline: `2px solid ${tokens.colorStrokeFocus2}`,
@@ -222,12 +222,12 @@ const useStyles = makeStyles({
   },
   count: {
     flex: 'none',
-    color: tokens.colorNeutralForeground4,
+    color: '#8E8E93',
     fontVariantNumeric: 'tabular-nums',
   },
   empty: {
-    padding: '6px 8px',
-    color: tokens.colorNeutralForeground4,
+    padding: '6px 10px',
+    color: '#8E8E93',
     fontSize: '12px',
     lineHeight: 1.5,
   },
@@ -328,7 +328,7 @@ export function LauncherSidebar({ activeId, onSelect }: LauncherSidebarProps) {
     id: ToolCategory,
     label: string,
     ids: string[],
-    options: { showCounts?: boolean; showStar?: boolean; emptyHint?: string },
+    options: { showCounts?: boolean; showStar?: boolean },
   ) => {
     const isCollapsed = collapsed.has(id);
     return (
@@ -343,12 +343,7 @@ export function LauncherSidebar({ activeId, onSelect }: LauncherSidebarProps) {
           <span className={styles.sectionTitle}>{label}</span>
           <Caption1>{ids.length}</Caption1>
         </button>
-        {!isCollapsed &&
-          (ids.length > 0 ? (
-            renderItems(ids, options.showCounts, options.showStar)
-          ) : (
-            <div className={styles.empty}>{options.emptyHint}</div>
-          ))}
+        {!isCollapsed && renderItems(ids, options.showCounts, options.showStar)}
       </div>
     );
   };
@@ -366,15 +361,15 @@ export function LauncherSidebar({ activeId, onSelect }: LauncherSidebarProps) {
         <span className={styles.itemLabel}>{t('nav.home')}</span>
       </Link>
 
-      {renderSection('common', t('categories.common'), common, {
-        showCounts: true,
-        emptyHint: t('nav.commonEmpty'),
-      })}
+      {common.length > 0 &&
+        renderSection('common', t('categories.common'), common, {
+          showCounts: true,
+        })}
 
-      {renderSection('favorite', t('categories.favorite'), favorites, {
-        showStar: true,
-        emptyHint: t('nav.favoriteEmpty'),
-      })}
+      {favorites.length > 0 &&
+        renderSection('favorite', t('categories.favorite'), favorites, {
+          showStar: true,
+        })}
 
       <div className={styles.groupsHead}>
         <Caption1 style={{ color: tokens.colorNeutralForeground4 }}>

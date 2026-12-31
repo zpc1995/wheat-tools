@@ -11,9 +11,6 @@ export const zhCN = {
     name: 'wheat tools',
     subtitle: '麦工具',
     tagline: '一个纯前端的小工具集合',
-    /** Shown in the footer and on the About line. */
-    builtWith: '由 DeepSeek Harness 0.2.0-rc.2 构建',
-    builtWithShort: 'DeepSeek Harness 0.2.0-rc.2',
   },
 
   header: {
@@ -40,14 +37,12 @@ export const zhCN = {
     groups: '工具分类',
     localStorageNote: '本地保存 · 不上传',
     localStorageHint: '统计与收藏保存在浏览器本地（localStorage），不会上传',
-    commonEmpty: '打开工具后，这里会按使用次数排序显示。',
-    favoriteEmpty: '点击工具卡片右上角的星标即可收藏。',
     ariaLabel: '工具导航',
   },
 
   launcher: {
     title: '工具箱',
-    subtitle: '共 {count} 个独立小工具，除「外网 IP 查询」需请求第三方接口外，其余全部在浏览器本地运行。',
+    subtitle: '{count} 个常用小工具。除了「外网 IP 查询」，其余都在浏览器里算完，不上传。',
     searchPlaceholder: '搜索工具…',
     noMatch: '没有匹配的工具',
     noMatchHint: '可以试试工具名、说明里的词，或清空搜索查看全部。',
@@ -61,11 +56,9 @@ export const zhCN = {
   },
 
   toolPage: {
-    backToLauncher: '工具箱',
     notFound: '未找到工具 “{id}”',
     notFoundHint: '它可能已被移除，或链接有误。',
     back: '返回工具箱',
-    version: 'v{version}',
     /**
      * Notice shown when a tool's internal copy has no translation yet.
      *

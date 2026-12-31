@@ -1,7 +1,7 @@
 /**
  * Verifies the single-palette decision.
  *
- * The soft-plastic redesign ships a light theme only. This check pins that:
+ * The Bento redesign ships a light theme only. This check pins that:
  *
  *   1. The rendered mode and `color-scheme` are always light.
  *   2. There is no theme dropdown any more.
@@ -158,7 +158,7 @@ try {
   // browser's own language would otherwise leak into the check.)
   await evaluate(`try { localStorage.setItem('wheat-tools:locale', 'zh-CN'); } catch {} true`);
 
-  console.log('--- 浅色是唯一主题（软塑新拟态不做深色版）---');
+  console.log('--- 浅色是唯一主题（Bento 主题不做深色版）---');
   await setOsScheme('light');
   await call('Page.navigate', { url: `file://${PAGE}` }).catch(() => undefined);
   await sleep(3200);
@@ -176,9 +176,9 @@ try {
     true,
   );
   check(
-    '页面背景是软塑底色 #E8EBF2',
+    '页面背景是 Bento 底色 #F5F5F7',
     await evaluate(`getComputedStyle(document.body).backgroundColor`),
-    'rgb(232, 235, 242)',
+    'rgb(245, 245, 247)',
   );
 
   console.log('\n--- 系统偏好被忽略 ---');

@@ -4,8 +4,8 @@
  * The public API deliberately mirrors the Fluent v9 props that the tools were
  * written against (`appearance`, `size`, `icon`, `as`, `relationship`, …) so
  * that call sites only have to change their import path. Visually they follow
- * the soft-plastic language defined in `styles/global.css`: cool grey grounds,
- * rounded corners, raised/inset shadows and the brand blue `#4F6BFF`.
+ * the Bento language defined in `styles/global.css`: cool grey grounds,
+ * rounded corners, hairline borders, pastel fills and the orange accent.
  *
  * Only a handful of components need stable, style-independent class names for
  * tests and browser scripts (`ui-btn`, `ui-badge`, `ui-messagebar`,
@@ -25,15 +25,13 @@ import { CircleCheck, CircleX, Info, TriangleAlert } from 'lucide-react';
 import { makeStyles, mergeClasses, tokens } from './styling';
 
 /* -------------------------------------------------------------------------- */
-/* Shared soft-plastic building blocks                                        */
+/* Shared Bento building blocks                                               */
 /* -------------------------------------------------------------------------- */
 
 const FOCUS_OUTLINE = `2px solid ${tokens.colorBrandStroke1}`;
-const SHADOW_RAISED_SM =
-  '3px 3px 8px rgba(163, 177, 198, 0.42), -3px -3px 8px rgba(255, 255, 255, 0.85)';
-const SHADOW_RAISED_MD =
-  '4px 4px 10px rgba(163, 177, 198, 0.46), -4px -4px 10px rgba(255, 255, 255, 0.9)';
-const SHADOW_INSET = 'var(--wt-inset-shadow-strong)';
+const SHADOW_RAISED_SM = '0 1px 2px rgba(0, 0, 0, 0.05)';
+const SHADOW_RAISED_MD = '0 2px 6px rgba(0, 0, 0, 0.08)';
+const SHADOW_INSET = 'none';
 
 /* -------------------------------------------------------------------------- */
 /* Text                                                                       */
@@ -286,34 +284,32 @@ const useButtonStyles = makeStyles({
     backgroundColor: tokens.colorBrandBackground,
     color: tokens.colorNeutralForegroundOnBrand,
     border: '1px solid transparent',
-    boxShadow:
-      '0 6px 16px rgba(79, 107, 255, 0.32), 0 1px 2px rgba(79, 107, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22)',
+    boxShadow: 'none',
     '&:hover:not(:disabled):not([aria-disabled="true"])': {
       backgroundColor: tokens.colorBrandBackgroundHover,
-      boxShadow:
-        '0 8px 20px rgba(79, 107, 255, 0.38), 0 1px 2px rgba(79, 107, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25)',
+      boxShadow: 'none',
     },
     '&:active:not(:disabled):not([aria-disabled="true"])': {
-      backgroundColor: '#3D4DFF',
-      boxShadow: 'inset 2px 2px 5px rgba(20, 32, 110, 0.38)',
+      backgroundColor: tokens.colorBrandBackgroundPressed,
+      boxShadow: 'none',
     },
   },
   secondary: {
-    backgroundColor: tokens.colorNeutralBackground1,
+    backgroundColor: '#FFFFFF',
     color: tokens.colorNeutralForeground1,
-    border: '1px solid rgba(163, 177, 198, 0.62)',
+    border: '1px solid #E6E6EB',
     boxShadow: SHADOW_RAISED_SM,
     '&:hover:not(:disabled):not([aria-disabled="true"])': {
-      backgroundColor: tokens.colorNeutralBackground1Hover,
-      borderTopColor: tokens.colorNeutralStroke1Hover,
-      borderRightColor: tokens.colorNeutralStroke1Hover,
-      borderBottomColor: tokens.colorNeutralStroke1Hover,
-      borderLeftColor: tokens.colorNeutralStroke1Hover,
+      backgroundColor: '#FAFAFC',
+      borderTopColor: '#D1D1D6',
+      borderRightColor: '#D1D1D6',
+      borderBottomColor: '#D1D1D6',
+      borderLeftColor: '#D1D1D6',
       boxShadow: SHADOW_RAISED_MD,
     },
     '&:active:not(:disabled):not([aria-disabled="true"])': {
-      backgroundColor: tokens.colorNeutralBackground1Pressed,
-      boxShadow: SHADOW_INSET,
+      backgroundColor: '#F2F2F7',
+      boxShadow: 'none',
     },
   },
   subtle: {
@@ -580,84 +576,84 @@ interface BadgePalette {
 
 const BADGE_PALETTE: Record<BadgeColor, BadgePalette> = {
   brand: {
-    tintBg: '#E9EDFF',
-    tintFg: '#3D4DFF',
-    tintBorder: 'rgba(79, 107, 255, 0.28)',
-    filledBg: '#4F6BFF',
+    tintBg: '#FFF0EB',
+    tintFg: '#C2410C',
+    tintBorder: '#FFD3C4',
+    filledBg: '#1D1D1F',
     filledFg: '#FFFFFF',
-    filledShadow: '0 3px 8px rgba(79, 107, 255, 0.28)',
-    outlineFg: '#3D4DFF',
-    outlineBorder: 'rgba(79, 107, 255, 0.6)',
+    filledShadow: 'none',
+    outlineFg: '#C2410C',
+    outlineBorder: '#FFB39E',
   },
   informative: {
-    tintBg: '#E7EBF3',
-    tintFg: '#4B5568',
-    tintBorder: 'rgba(163, 177, 198, 0.5)',
-    filledBg: '#5A6175',
+    tintBg: '#F2F2F7',
+    tintFg: '#3A3A3C',
+    tintBorder: '#E6E6EB',
+    filledBg: '#3A3A3C',
     filledFg: '#FFFFFF',
-    filledShadow: '0 3px 8px rgba(90, 97, 117, 0.26)',
-    outlineFg: '#4B5568',
-    outlineBorder: 'rgba(163, 177, 198, 0.9)',
+    filledShadow: 'none',
+    outlineFg: '#3A3A3C',
+    outlineBorder: '#D1D1D6',
   },
   success: {
-    tintBg: '#E9F7EA',
+    tintBg: '#DFF5E6',
     tintFg: '#0E700E',
-    tintBorder: 'rgba(16, 124, 16, 0.25)',
+    tintBorder: '#B9E6C6',
     filledBg: '#107C10',
     filledFg: '#FFFFFF',
-    filledShadow: '0 3px 8px rgba(16, 124, 16, 0.26)',
+    filledShadow: 'none',
     outlineFg: '#0E700E',
-    outlineBorder: 'rgba(16, 124, 16, 0.55)',
+    outlineBorder: '#8FD9A3',
   },
   warning: {
-    tintBg: '#FFF6DF',
+    tintBg: '#FFF5CC',
     tintFg: '#817400',
-    tintBorder: 'rgba(234, 163, 0, 0.35)',
+    tintBorder: '#F2E2A0',
     filledBg: '#F7D154',
     filledFg: '#3D3200',
-    filledShadow: '0 3px 8px rgba(234, 163, 0, 0.28)',
+    filledShadow: 'none',
     outlineFg: '#817400',
-    outlineBorder: 'rgba(234, 163, 0, 0.65)',
+    outlineBorder: '#E8D27D',
   },
   danger: {
-    tintBg: '#FDECEE',
+    tintBg: '#FFE3EC',
     tintFg: '#BC2F32',
-    tintBorder: 'rgba(209, 52, 56, 0.28)',
+    tintBorder: '#F7C2D0',
     filledBg: '#D13438',
     filledFg: '#FFFFFF',
-    filledShadow: '0 3px 8px rgba(209, 52, 56, 0.28)',
+    filledShadow: 'none',
     outlineFg: '#BC2F32',
-    outlineBorder: 'rgba(209, 52, 56, 0.6)',
+    outlineBorder: '#EBA6B6',
   },
   important: {
-    tintBg: '#3F4658',
-    tintFg: '#F4F6FB',
-    tintBorder: 'rgba(42, 47, 61, 0.6)',
-    filledBg: '#2A2F3D',
+    tintBg: '#1D1D1F',
+    tintFg: '#F5F5F7',
+    tintBorder: '#1D1D1F',
+    filledBg: '#1D1D1F',
     filledFg: '#FFFFFF',
-    filledShadow: '0 3px 8px rgba(42, 47, 61, 0.28)',
-    outlineFg: '#2A2F3D',
-    outlineBorder: 'rgba(42, 47, 61, 0.7)',
+    filledShadow: 'none',
+    outlineFg: '#1D1D1F',
+    outlineBorder: '#3A3A3C',
   },
   severe: {
-    tintBg: '#FDF3EC',
+    tintBg: '#FFF0E6',
     tintFg: '#C43501',
-    tintBorder: 'rgba(218, 59, 1, 0.28)',
+    tintBorder: '#F7C7AD',
     filledBg: '#DA3B01',
     filledFg: '#FFFFFF',
-    filledShadow: '0 3px 8px rgba(218, 59, 1, 0.28)',
+    filledShadow: 'none',
     outlineFg: '#C43501',
-    outlineBorder: 'rgba(218, 59, 1, 0.6)',
+    outlineBorder: '#F0A47F',
   },
   subtle: {
-    tintBg: '#EDF0F7',
-    tintFg: '#5A6175',
-    tintBorder: 'rgba(163, 177, 198, 0.45)',
-    filledBg: '#D7DDE9',
-    filledFg: '#2A2F3D',
-    filledShadow: '0 3px 8px rgba(163, 177, 198, 0.25)',
-    outlineFg: '#5A6175',
-    outlineBorder: 'rgba(163, 177, 198, 0.8)',
+    tintBg: '#F2F2F7',
+    tintFg: '#6E6E73',
+    tintBorder: '#E6E6EB',
+    filledBg: '#D1D1D6',
+    filledFg: '#1D1D1F',
+    filledShadow: 'none',
+    outlineFg: '#6E6E73',
+    outlineBorder: '#D1D1D6',
   },
 };
 
@@ -690,7 +686,7 @@ function badgeAppearanceStyle(appearance: BadgeAppearance, palette: BadgePalette
         backgroundColor: palette.tintBg,
         color: palette.tintFg,
         border: `1px solid ${palette.tintBorder}`,
-        boxShadow: '1px 2px 5px rgba(163, 177, 198, 0.22)',
+        boxShadow: 'none',
       };
   }
 }
@@ -996,12 +992,11 @@ const useCardStyles = makeStyles({
     gap: '8px',
     minWidth: '0',
     padding: '16px 18px',
-    borderRadius: '18px',
-    border: '1px solid rgba(163, 177, 198, 0.38)',
+    borderRadius: '22px',
+    border: '1px solid rgba(0, 0, 0, 0.04)',
     backgroundColor: tokens.colorNeutralBackground1,
     color: 'inherit',
-    boxShadow:
-      '6px 6px 14px rgba(163, 177, 198, 0.38), -6px -6px 14px rgba(255, 255, 255, 0.82)',
+    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
   },
   horizontal: {
     flexDirection: 'row',
@@ -1106,8 +1101,8 @@ const useSpinnerStyles = makeStyles({
     border: '2px solid transparent',
     borderTopColor: tokens.colorBrandBackground,
     borderRightColor: tokens.colorBrandBackground,
-    borderBottomColor: 'rgba(79, 107, 255, 0.2)',
-    borderLeftColor: 'rgba(79, 107, 255, 0.2)',
+    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
+    borderLeftColor: 'rgba(0, 0, 0, 0.15)',
     animationName: {
       from: { transform: 'rotate(0deg)' },
       to: { transform: 'rotate(360deg)' },
@@ -1442,8 +1437,8 @@ const useProgressBarStyles = makeStyles({
     width: '100%',
     height: '6px',
     borderRadius: '999px',
-    backgroundColor: '#D9DFEC',
-    boxShadow: 'inset 1px 1px 3px rgba(163, 177, 198, 0.55)',
+    backgroundColor: '#E6E6EB',
+    boxShadow: 'none',
     overflow: 'hidden',
   },
   large: { height: '10px' },
@@ -1585,32 +1580,28 @@ interface MessageBarPalette {
 
 const MESSAGE_BAR_PALETTE: Record<MessageBarIntent, MessageBarPalette> = {
   info: {
-    background: '#EDF1FF',
-    border: '#C2CDFF',
-    accent: tokens.colorBrandBackground,
-    shadow:
-      '4px 4px 10px rgba(79, 107, 255, 0.12), -4px -4px 10px rgba(255, 255, 255, 0.72)',
+    background: '#E1F2FF',
+    border: '#C7E4FF',
+    accent: '#1D1D1F',
+    shadow: 'none',
   },
   warning: {
-    background: tokens.colorStatusWarningBackground1,
-    border: tokens.colorStatusWarningBorder1,
-    accent: tokens.colorStatusWarningForeground3,
-    shadow:
-      '4px 4px 10px rgba(188, 75, 9, 0.12), -4px -4px 10px rgba(255, 255, 255, 0.72)',
+    background: '#FFF5CC',
+    border: '#F2E2A0',
+    accent: '#B45309',
+    shadow: 'none',
   },
   error: {
-    background: tokens.colorStatusDangerBackground1,
-    border: tokens.colorStatusDangerBorder1,
-    accent: tokens.colorStatusDangerForeground1,
-    shadow:
-      '4px 4px 10px rgba(177, 14, 28, 0.12), -4px -4px 10px rgba(255, 255, 255, 0.72)',
+    background: '#FFE3EC',
+    border: '#F7C2D0',
+    accent: '#C0263B',
+    shadow: 'none',
   },
   success: {
-    background: tokens.colorStatusSuccessBackground1,
-    border: tokens.colorStatusSuccessBorder1,
-    accent: tokens.colorStatusSuccessForeground1,
-    shadow:
-      '4px 4px 10px rgba(16, 124, 16, 0.12), -4px -4px 10px rgba(255, 255, 255, 0.72)',
+    background: '#DFF5E6',
+    border: '#B9E6C6',
+    accent: '#1E7A3C',
+    shadow: 'none',
   },
 };
 
@@ -1638,7 +1629,7 @@ const useMessageBarStyles = makeStyles({
     borderRightStyle: 'solid',
     borderBottomStyle: 'solid',
     borderLeftStyle: 'solid',
-    borderRadius: '12px',
+    borderRadius: '14px',
     color: tokens.colorNeutralForeground1,
     fontFamily: tokens.fontFamilyBase,
   },

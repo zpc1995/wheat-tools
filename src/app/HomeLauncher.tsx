@@ -58,8 +58,8 @@ const useStyles = makeStyles({
   },
   star: {
     position: 'absolute',
-    top: '8px',
-    right: '8px',
+    top: '10px',
+    right: '10px',
     zIndex: 1,
   },
   starOn: {
@@ -85,7 +85,7 @@ function ToolCard({ tool }: { tool: RegisteredTool }) {
   const favorite = isFavorite(tool.id);
 
   return (
-    <div className="wt-tool-card">
+    <div className="wt-tool-card" data-category={tool.category}>
       <Button
         className={styles.star}
         appearance="subtle"
@@ -115,16 +115,21 @@ function ToolCard({ tool }: { tool: RegisteredTool }) {
         onMouseEnter={() => prefetchTool(tool.id)}
         onFocus={() => prefetchTool(tool.id)}
       >
-        <span className="wt-tool-card__icon" aria-hidden>
-          {Icon ? <Icon /> : <Wrench24Filled />}
-        </span>
+        <div className="wt-tool-card__top">
+          <span className="wt-tool-card__icon" aria-hidden>
+            {Icon ? <Icon /> : <Wrench24Filled />}
+          </span>
+          <span className="wt-tool-card__meta">
+            {t(`categories.${tool.category}` as never)}
+          </span>
+        </div>
         <div className={styles.cardText}>
           <Subtitle1>{localised.name}</Subtitle1>
           <Text className="wt-tool-card__desc" size={200}>{localised.description}</Text>
         </div>
         {localised.tags.length > 0 && (
           <div className={`${styles.tags} wt-tool-card__tags`}>
-            {localised.tags.map((tag) => (
+            {localised.tags.slice(0, 2).map((tag) => (
               <span key={tag} className="wt-tag">
                 {tag}
               </span>

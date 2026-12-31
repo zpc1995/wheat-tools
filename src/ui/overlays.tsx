@@ -20,9 +20,8 @@
  * - `useId` wraps React's `useId`, stripping the colons so its result can be
  *   used safely in DOM ids and `htmlFor`.
  *
- * Styling follows the app's soft-plastic (neumorphic) language: cool grey
- * ground, soft raised/inset shadows, 10–12px radii and the brand blue
- * (#4F6BFF) as the accent. Stable class names (`ui-dropdown`, `ui-option`,
+ * Styling follows the app's Bento language: white popups, hairline borders,
+ * 10–14px radii and an orange focus accent. Stable class names (`ui-dropdown`, `ui-option`,
  * `ui-tabs`, `ui-tab`, `ui-toast`, `ui-toaster`) are kept for checks.
  */
 import {
@@ -90,24 +89,24 @@ const useStyles = makeStyles({
     minWidth: 0,
     minHeight: '34px',
     padding: '6px 10px 6px 12px',
-    border: 0,
+    border: '1px solid #E6E6EB',
     borderRadius: '10px',
-    backgroundColor: tokens.colorNeutralBackground1,
+    backgroundColor: '#FFFFFF',
     color: tokens.colorNeutralForeground1,
-    boxShadow:
-      '4px 4px 10px rgba(163, 177, 198, 0.42), -4px -4px 10px rgba(255, 255, 255, 0.86)',
+    boxShadow: '0 1px 2px rgba(0, 0, 0, 0.04)',
     fontFamily: 'inherit',
     fontSize: '14px',
     lineHeight: '20px',
     fontWeight: 500,
     textAlign: 'left',
     cursor: 'pointer',
-    transitionProperty: 'box-shadow, background-color, color',
+    transitionProperty: 'box-shadow, background-color, color, border-color',
     transitionDuration: '120ms',
     transitionTimingFunction: 'cubic-bezier(0.33, 0, 0.67, 1)',
     ':hover': {
-      backgroundColor: '#F3F5FA',
-      color: tokens.colorBrandForeground1,
+      backgroundColor: '#FAFAFC',
+      border: '1px solid #D1D1D6',
+      color: tokens.colorNeutralForeground1,
     },
     ':focus-visible': {
       outline: `2px solid ${tokens.colorBrandStroke1}`,
@@ -121,9 +120,9 @@ const useStyles = makeStyles({
     },
   },
   dropdownOpen: {
-    boxShadow:
-      'inset 3px 3px 7px rgba(163, 177, 198, 0.5), inset -3px -3px 7px rgba(255, 255, 255, 0.9)',
-    color: tokens.colorBrandForeground1,
+    border: '1px solid #FF5E3A',
+    boxShadow: '0 0 0 1px #FF5E3A',
+    color: tokens.colorNeutralForeground1,
   },
   dropdownValue: {
     flex: '1 1 auto',
@@ -157,12 +156,11 @@ const useStyles = makeStyles({
     width: 'max-content',
     padding: '6px',
     overflowY: 'auto',
-    border: '1px solid rgba(197, 204, 221, 0.55)',
-    borderRadius: '12px',
-    backgroundColor: '#F1F3F9',
+    border: '1px solid #E6E6EB',
+    borderRadius: '14px',
+    backgroundColor: '#FFFFFF',
     color: tokens.colorNeutralForeground1,
-    boxShadow:
-      '10px 10px 24px rgba(163, 177, 198, 0.45), -8px -8px 20px rgba(255, 255, 255, 0.9)',
+    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.12)',
     fontFamily: 'inherit',
     fontSize: '14px',
     lineHeight: '20px',
@@ -179,14 +177,14 @@ const useStyles = makeStyles({
     cursor: 'pointer',
     userSelect: 'none',
     ':hover': {
-      backgroundColor: 'rgba(79, 107, 255, 0.1)',
+      backgroundColor: '#F5F5F7',
     },
   },
   optionActive: {
-    backgroundColor: 'rgba(79, 107, 255, 0.12)',
+    backgroundColor: '#F2F2F7',
   },
   optionSelected: {
-    color: tokens.colorBrandForeground1,
+    color: '#1D1D1F',
     fontWeight: 600,
   },
   optionDisabled: {
@@ -236,9 +234,8 @@ const useStyles = makeStyles({
     minWidth: 0,
     padding: '4px',
     borderRadius: '12px',
-    backgroundColor: tokens.colorNeutralBackground2,
-    boxShadow:
-      'inset 3px 3px 7px rgba(163, 177, 198, 0.48), inset -3px -3px 7px rgba(255, 255, 255, 0.9)',
+    backgroundColor: '#F2F2F7',
+    boxShadow: 'inset 0 0 0 1px rgba(0, 0, 0, 0.03)',
   },
   tabsSmall: {
     gap: '2px',
@@ -273,8 +270,8 @@ const useStyles = makeStyles({
     transitionProperty: 'background-color, color, box-shadow',
     transitionDuration: '120ms',
     ':hover': {
-      color: tokens.colorBrandForeground1,
-      backgroundColor: 'rgba(255, 255, 255, 0.45)',
+      color: '#1D1D1F',
+      backgroundColor: 'rgba(255, 255, 255, 0.7)',
     },
     ':focus-visible': {
       outline: `2px solid ${tokens.colorBrandStroke1}`,
@@ -299,14 +296,13 @@ const useStyles = makeStyles({
     lineHeight: '22px',
   },
   tabSelected: {
-    backgroundColor: tokens.colorNeutralBackground1,
-    color: tokens.colorBrandForeground1,
+    backgroundColor: '#FFFFFF',
+    color: '#1D1D1F',
     fontWeight: 600,
-    boxShadow:
-      '4px 4px 9px rgba(163, 177, 198, 0.45), -4px -4px 9px rgba(255, 255, 255, 0.95)',
+    boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06)',
     ':hover': {
-      backgroundColor: tokens.colorNeutralBackground1,
-      color: tokens.colorBrandForeground1,
+      backgroundColor: '#FFFFFF',
+      color: '#1D1D1F',
     },
   },
   tabVertical: {
@@ -380,12 +376,11 @@ const useStyles = makeStyles({
     gap: '10px',
     maxWidth: 'min(420px, calc(100vw - 32px))',
     padding: '10px 12px 10px 14px',
-    border: '1px solid rgba(255, 255, 255, 0.75)',
-    borderRadius: '12px',
-    backgroundColor: '#F1F3F9',
+    border: '1px solid #E6E6EB',
+    borderRadius: '14px',
+    backgroundColor: '#FFFFFF',
     color: tokens.colorNeutralForeground1,
-    boxShadow:
-      '8px 8px 18px rgba(163, 177, 198, 0.45), -6px -6px 16px rgba(255, 255, 255, 0.9)',
+    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.12)',
     fontFamily: 'inherit',
     fontSize: '14px',
     lineHeight: '20px',
@@ -432,7 +427,7 @@ const useStyles = makeStyles({
     color: tokens.colorNeutralForeground3,
     cursor: 'pointer',
     ':hover': {
-      backgroundColor: 'rgba(163, 177, 198, 0.28)',
+      backgroundColor: '#F2F2F7',
       color: tokens.colorNeutralForeground1,
     },
     ':focus-visible': {

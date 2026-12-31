@@ -3,23 +3,21 @@
   --wt-page-max-width: 1200px;
   /* Single source of truth: the sidebar width is used by the layout, the
      negative margin that pulls the first heading back up, and the drawer. */
-  --wt-sidebar-width: 236px;
-  --wt-header-height: 56px;
+  --wt-sidebar-width: 232px;
+  --wt-header-height: 60px;
 
-  /* Soft-plastic (neumorphism) palette. One light theme only: a dark variant
-     needs every raised/inset shadow redesigned, not just inverted colours. */
-  --wt-bg: #E8EBF2;
-  --wt-ink: #2A2F3D;
-  --wt-accent: #4F6BFF;
-  --wt-accent-strong: #3D4DFF;
-  --wt-card-shadow: 10px 10px 22px rgba(163, 177, 198, 0.5),
-    -10px -10px 22px rgba(255, 255, 255, 0.9);
-  --wt-card-shadow-hover: 14px 14px 28px rgba(163, 177, 198, 0.55),
-    -14px -14px 28px rgba(255, 255, 255, 0.95);
-  --wt-inset-shadow: inset 4px 4px 9px rgba(163, 177, 198, 0.5),
-    inset -4px -4px 9px rgba(255, 255, 255, 0.9);
-  --wt-inset-shadow-strong: inset 3px 3px 6px rgba(163, 177, 198, 0.55),
-    inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+  /* Bento palette: cool grey ground, white cards, pastel category fills,
+     black controls and an orange accent. Light theme only. */
+  --wt-bg: #F5F5F7;
+  --wt-ink: #1D1D1F;
+  --wt-muted: #6E6E73;
+  --wt-line: #E6E6EB;
+  --wt-accent: #FF5E3A;
+  --wt-accent-strong: #C2410C;
+  --wt-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --wt-card-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.08);
+  --wt-inset-shadow: none;
+  --wt-inset-shadow-strong: none;
 }
 
 * {
@@ -38,6 +36,14 @@ body,
   overflow: hidden;
 }
 
+/* Raw native controls (a couple of tools use a bare range input) follow the
+   Bento accent instead of the browser default blue. */
+input[type='range'],
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: #1D1D1F;
+}
+
 body {
   font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system,
     'Microsoft YaHei UI', 'PingFang SC', sans-serif;
@@ -47,9 +53,7 @@ body {
   color: var(--wt-ink);
 }
 
-/* Header: flat on the same cool grey as the page, with a soft shadow instead of
-   a hard divider. No acrylic blur — blur behind a 56px strip is invisible at
-   this colour and costs a compositing layer on every scroll. */
+/* Header: a white bar on the grey ground, separated by a hairline. */
 .wt-header {
   position: sticky;
   top: 0;
@@ -57,11 +61,30 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 56px;
-  padding: 0 20px;
-  background-color: var(--wt-bg);
-  border-bottom: 0;
-  box-shadow: 0 4px 12px rgba(163, 177, 198, 0.16);
+  min-height: 60px;
+  padding: 0 28px;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--wt-line);
+  box-shadow: none;
+}
+
+/* The language selector in the header is a pill, matching the Bento chips. */
+.wt-header .ui-dropdown {
+  min-height: 34px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--wt-line);
+  background-color: #FFFFFF;
+  box-shadow: none;
+  font-size: 12px;
+  color: #3A3A3C;
+}
+
+.wt-header .ui-dropdown:hover {
+  border-color: #D1D1D6;
+  background-color: #FAFAFC;
+  box-shadow: none;
 }
 
 .wt-header__brand {
@@ -89,7 +112,7 @@ body {
 @media (max-width: 640px) {
   .wt-header {
     gap: 6px;
-    padding: 0 8px;
+    padding: 0 10px;
   }
 
   .wt-header__titles {
@@ -127,8 +150,8 @@ body {
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 20px 14px 24px;
-  border-right: 1px solid rgba(163, 177, 198, 0.22);
-  background-color: var(--wt-bg);
+  border-right: 1px solid var(--wt-line);
+  background-color: #FFFFFF;
 }
 
 /* The only scroll container for page content. */
@@ -165,7 +188,7 @@ body {
     z-index: 30;
     transform: translateX(-100%);
     transition: transform 180ms cubic-bezier(0.33, 0, 0.67, 1);
-    box-shadow: var(--shadow16);
+    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.12);
   }
 
   .wt-sidebar--open {
@@ -193,10 +216,10 @@ body {
 .wt-page {
   max-width: var(--wt-page-max-width);
   margin: 0 auto;
-  padding: 28px 24px 56px;
+  padding: 28px 32px 60px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 22px;
   /* Fill the scroll container so a `flex: 1` child can use the leftover height.
      Percentage heights resolve here because `.wt-content` has a definite height
      from the flex shell. Without this the page is content-height, so a split
@@ -226,7 +249,7 @@ body {
 .wt-hero {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .wt-hero h1 {
@@ -237,34 +260,46 @@ body {
 }
 
 .wt-hero--home h1 {
-  font-size: 46px;
+  font-size: 48px;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
 }
 
-/* Launcher grid — soft raised cards, fluid down to a single column. */
+/* Lead paragraph under a page title. */
+.wt-hero > .ui-text {
+  color: var(--wt-muted);
+  line-height: 1.8;
+}
+
+/* Launcher: pill chips, then a dense 4-column bento grid. */
 .wt-category-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .wt-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 0;
+  border: 1px solid var(--wt-line);
   border-radius: 999px;
-  padding: 7px 14px;
+  padding: 6px 13px;
   font: inherit;
   font-size: 12px;
   font-weight: 600;
-  color: #5A6175;
-  background-color: var(--wt-bg);
-  box-shadow: 4px 4px 9px rgba(163, 177, 198, 0.5),
-    -4px -4px 9px rgba(255, 255, 255, 0.9);
+  color: #3A3A3C;
+  background-color: #FFFFFF;
+  box-shadow: none;
   cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
 }
 
-.wt-chip:hover { color: var(--wt-accent-strong); }
+.wt-chip:hover {
+  color: #1D1D1F;
+  border-color: #D1D1D6;
+  background-color: #FAFAFC;
+}
 
 .wt-chip:focus-visible {
   outline: 2px solid var(--wt-accent);
@@ -272,23 +307,43 @@ body {
 }
 
 .wt-chip--on {
-  color: var(--wt-accent-strong);
-  font-weight: 700;
-  box-shadow: var(--wt-inset-shadow-strong);
+  color: #FFFFFF;
+  font-weight: 600;
+  background-color: #1D1D1F;
+  border-color: #1D1D1F;
+}
+
+.wt-chip--on:hover {
+  color: #FFFFFF;
+  background-color: #333336;
+  border-color: #333336;
 }
 
 .wt-chip i {
   font-style: normal;
   font-size: 10px;
-  color: #8A91A6;
+  color: #8E8E93;
 }
 
-.wt-chip--on i { color: var(--wt-accent); }
+.wt-chip--on i { color: #A1A1A6; }
 
 .wt-tool-grid {
   display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: dense;
+}
+
+@media (max-width: 1200px) {
+  .wt-tool-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 820px) {
+  .wt-tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .wt-tool-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* The card is a positioned container holding two separate interactive
@@ -299,13 +354,45 @@ body {
   display: flex;
   flex-direction: column;
   height: 100%;
-  border-radius: var(--wt-surface-radius);
-  border: 0;
-  background-color: var(--wt-bg);
+  min-height: 168px;
+  border-radius: 22px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  background-color: #FFFFFF;
   box-shadow: var(--wt-card-shadow);
   transition:
-    box-shadow 150ms cubic-bezier(0.33, 0, 0.67, 1),
-    transform 150ms cubic-bezier(0.33, 0, 0.67, 1);
+    box-shadow 160ms cubic-bezier(0.33, 0, 0.67, 1),
+    transform 160ms cubic-bezier(0.33, 0, 0.67, 1);
+}
+
+/* Category tints give the grid its bento colour without hard-coding a colour
+   per card, and keep the fill meaningful. */
+.wt-tool-card[data-category="dev"] { background-color: #E1F2FF; }
+.wt-tool-card[data-category="time"] { background-color: #FFF5CC; }
+.wt-tool-card[data-category="text"] { background-color: #DFF5E6; }
+.wt-tool-card[data-category="crypto"] { background-color: #EFE4FF; }
+.wt-tool-card[data-category="network"] { background-color: #DEF3F0; }
+.wt-tool-card[data-category="media"] { background-color: #FFE3EC; }
+.wt-tool-card[data-category="other"] { background-color: #FFF4E6; }
+
+/* First and seventh cards break the rhythm: wider and warmer. */
+.wt-tool-card:nth-child(1),
+.wt-tool-card:nth-child(7) {
+  grid-column: span 2;
+}
+
+.wt-tool-card:nth-child(1) {
+  background: linear-gradient(135deg, #FFE7C7, #FFD0A1);
+}
+
+.wt-tool-card:nth-child(7) {
+  background-color: #DEF3F0;
+}
+
+@media (max-width: 560px) {
+  .wt-tool-card:nth-child(1),
+  .wt-tool-card:nth-child(7) {
+    grid-column: auto;
+  }
 }
 
 .wt-tool-card:hover {
@@ -315,15 +402,14 @@ body {
 
 .wt-tool-card:active {
   transform: translateY(0);
-  box-shadow: var(--wt-inset-shadow);
 }
 
 .wt-tool-card__link {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px;
+  gap: 6px;
+  padding: 18px 18px 16px;
   border-radius: inherit;
   color: inherit;
   text-decoration: none;
@@ -335,67 +421,97 @@ body {
   outline-offset: -2px;
 }
 
-.wt-tool-card__desc,
-.wt-tool-card__link .wt-tool-card__desc {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  /* Three lines of the 12px / 16px Text size used for descriptions. Reserving
-     the height keeps titles, descriptions and tags aligned across a row even
-     when one tool has a much shorter description than its neighbours. */
-  min-height: 48px;
-}
-
-.wt-tool-card__tags {
-  margin-top: auto;
-  padding-top: 4px;
+.wt-tool-card__top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
+  padding-right: 26px;
 }
 
 .wt-tool-card__icon {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  font-size: 22px;
-  color: var(--wt-accent);
-  background-color: var(--wt-bg);
-  box-shadow: var(--wt-inset-shadow-strong);
-}
-
-/* Tool tags: an inset pill rather than a filled badge, so they sit in the
-   surface instead of floating on top of it. */
-.wt-tag {
-  display: inline-block;
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--wt-accent);
-  padding: 3px 10px;
-  border-radius: 999px;
-  box-shadow: inset 2px 2px 4px rgba(163, 177, 198, 0.5),
-    inset -2px -2px 4px rgba(255, 255, 255, 0.85);
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  font-size: 18px;
+  color: #3A3A3C;
+  background-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
 .wt-tool-card__meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--colorNeutralForeground3);
-  margin-top: auto;
-  padding-top: 4px;
+  font-size: 10px;
+  color: #6E6E73;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Tool page surfaces */
+.wt-tool-card__link .ui-subtitle1 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: #1D1D1F;
+  margin: 0;
+}
+
+.wt-tool-card__desc,
+.wt-tool-card__link .wt-tool-card__desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #4A4A4E;
+  line-height: 1.75;
+  /* Two lines of 12px text; keeps titles and tags aligned across a row. */
+  min-height: 42px;
+}
+
+.wt-tool-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+/* Tags are translucent white pills on the coloured card. */
+.wt-tag {
+  display: inline-block;
+  font-size: 10px;
+  color: #3A3A3C;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.75);
+  box-shadow: none;
+}
+
+/* The favourite button floats in the top-right corner. */
+.wt-tool-card > .ui-btn {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 999px;
+  color: #8E8E93;
+}
+
+.wt-tool-card > .ui-btn:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+  color: #1D1D1F;
+}
+
+/* Tool page surfaces: white Bento cards. */
 .wt-surface {
   display: flex;
   flex-direction: column;
   min-height: 0;
   border-radius: var(--wt-surface-radius);
-  border: 0;
-  background-color: #EDF0F7;
-  box-shadow: 10px 10px 22px rgba(163, 177, 198, 0.42),
-    -10px -10px 22px rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  background-color: #FFFFFF;
+  box-shadow: var(--wt-card-shadow);
   overflow: hidden;
 }
 
@@ -403,26 +519,33 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 6px 8px 6px 14px;
-  border-bottom: 1px solid rgba(163, 177, 198, 0.25);
+  min-height: 46px;
+  padding: 8px 12px 8px 16px;
+  border-bottom: 1px solid #F0F0F3;
   background-color: transparent;
 }
 
-/* The search box is recessed into the surface, matching the raised cards.
-   The wrapper owns flex sizing and the `.ui-input` root inside owns the field. */
+/* Search: white pill-ish field with a hairline and a tiny shadow. */
 .wt-search-field {
   display: flex;
-  border-radius: 16px;
-  background-color: var(--wt-bg);
-  box-shadow: var(--wt-inset-shadow);
+  border-radius: 14px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--wt-line);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.wt-search-field:focus-within {
+  border-color: var(--colorBrandStroke1);
+  box-shadow: 0 0 0 1px var(--colorBrandStroke1);
 }
 
 .wt-search-field .ui-input {
   flex: 1 1 auto;
   min-width: 0;
+  min-height: 44px;
+  border: 0 !important;
+  border-radius: 14px;
   background-color: transparent !important;
-  border-color: transparent !important;
   box-shadow: none !important;
   outline: none;
 }

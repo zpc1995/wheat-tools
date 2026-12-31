@@ -8,7 +8,7 @@ import {
   makeStyles,
   tokens,
 } from '@ui';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { getTool } from '../tools/registry';
 import { ToolLoading } from './ToolLoading';
 import { useI18n } from '../i18n';
@@ -97,14 +97,6 @@ export function ToolPage({ toolId }: ToolPageProps) {
       <header className="wt-hero">
         <div className={styles.titleRow}>
           <Subtitle1 as="h1">{localised.name}</Subtitle1>
-          {tool.version && (
-            <Text size={200} style={{ color: tokens.colorNeutralForeground3 }}>
-              {t('toolPage.version', { version: tool.version })}
-            </Text>
-          )}
-          <Link className="wt-back-link" to="/">
-            {t('toolPage.backToLauncher')}
-          </Link>
         </div>
         <Text>{localised.description}</Text>
 

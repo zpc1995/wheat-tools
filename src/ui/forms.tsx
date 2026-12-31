@@ -18,9 +18,9 @@
  *     `flex`/`min-width`) are also applied to the shell so flex rows keep
  *     their layout.
  *
- * Visually the controls follow the soft-plastic language from
+ * Visually the controls follow the Bento language from
  * `styles/global.css`: cool grey grounds with `--wt-inset-shadow`, brand blue
- * `#4F6BFF`, 10–16px radii, and a clearly visible focus ring on every keyboard
+ * the orange focus ring, 10–16px radii, and a clearly visible focus state on every keyboard
  * focusable control (the a11y audit measures focus styles with real Tab
  * presses).
  *
@@ -47,20 +47,20 @@ import {
 import { makeStyles, mergeClasses, tokens } from './styling';
 
 /* -------------------------------------------------------------------------- */
-/* Shared soft-plastic values                                                 */
+/* Shared Bento values                                                          */
 /* -------------------------------------------------------------------------- */
 
 const FOCUS_OUTLINE = `2px solid ${tokens.colorBrandStroke1}`;
-const INSET_SHADOW = 'var(--wt-inset-shadow)';
-const INSET_SHADOW_STRONG = 'var(--wt-inset-shadow-strong)';
-const SURFACE_BG = 'var(--wt-bg)';
+const INSET_SHADOW = '0 1px 2px rgba(0, 0, 0, 0.04)';
+const INSET_SHADOW_STRONG = '0 0 0 1px #FF5E3A';
+const SURFACE_BG = '#FFFFFF';
 const CODE_FONT =
   "'Cascadia Code', 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace";
 
 const CHECK_ICON =
   `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M3.2 8.4l3.1 3.1 6.5-6.9'/%3E%3C/svg%3E")`;
 const SELECT_ARROW =
-  `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%235A6175' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")`;
+  `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%236E6E73' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")`;
 
 /** True for anything React would actually render (so `0` is kept, `''` is not). */
 function hasContent(node: ReactNode): boolean {
@@ -81,16 +81,17 @@ const useStyles = makeStyles({
     minWidth: 0,
     minHeight: '38px',
     padding: '0 12px',
-    border: 0,
+    border: '1px solid #E6E6EB',
     borderRadius: '12px',
     backgroundColor: SURFACE_BG,
     boxShadow: INSET_SHADOW,
     color: tokens.colorNeutralForeground1,
     fontFamily: tokens.fontFamilyBase,
     boxSizing: 'border-box',
-    transitionProperty: 'box-shadow',
+    transitionProperty: 'box-shadow, border-color',
     transitionDuration: '150ms',
     ':focus-within': {
+      border: '1px solid #FF5E3A',
       boxShadow: INSET_SHADOW_STRONG,
     },
   },
@@ -160,7 +161,7 @@ const useStyles = makeStyles({
     width: '100%',
     minHeight: '120px',
     padding: '12px 14px',
-    border: 0,
+    border: '1px solid #E6E6EB',
     borderRadius: '12px',
     backgroundColor: SURFACE_BG,
     boxShadow: INSET_SHADOW,
@@ -199,7 +200,7 @@ const useStyles = makeStyles({
     minWidth: 0,
     minHeight: '38px',
     padding: '7px 34px 7px 12px',
-    border: 0,
+    border: '1px solid #E6E6EB',
     borderRadius: '12px',
     backgroundColor: SURFACE_BG,
     backgroundImage: SELECT_ARROW,
@@ -339,14 +340,14 @@ const useStyles = makeStyles({
     height: '18px',
     margin: 0,
     padding: 0,
-    border: 0,
-    borderRadius: '6px',
+    border: '1px solid #D1D1D6',
+    borderRadius: '5px',
     backgroundColor: SURFACE_BG,
     backgroundImage: 'none',
     backgroundRepeat: 'no-repeat',
     backgroundPosition: 'center',
     backgroundSize: '14px 14px',
-    boxShadow: INSET_SHADOW_STRONG,
+    boxShadow: 'none',
     color: tokens.colorNeutralForeground1,
     cursor: 'pointer',
     outline: 'none',
@@ -354,9 +355,9 @@ const useStyles = makeStyles({
     transitionDuration: '150ms',
     ':checked': {
       backgroundColor: tokens.colorBrandBackground,
+      border: `1px solid ${tokens.colorBrandBackground}`,
       backgroundImage: CHECK_ICON,
-      boxShadow:
-        'inset 1px 1px 2px rgba(46, 65, 199, 0.35), 0 0 0 1px rgba(79, 107, 255, 0.18)',
+      boxShadow: 'none',
     },
     ':focus-visible': {
       outline: FOCUS_OUTLINE,
@@ -417,7 +418,7 @@ const useStyles = makeStyles({
     zIndex: 1,
     ':checked + .ui-switch__track': {
       backgroundColor: tokens.colorBrandBackground,
-      boxShadow: 'inset 1px 1px 3px rgba(46, 65, 199, 0.45)',
+      boxShadow: 'none',
     },
     ':checked + .ui-switch__track .ui-switch__thumb': {
       transform: 'translateX(18px)',
@@ -437,8 +438,8 @@ const useStyles = makeStyles({
     width: '40px',
     height: '22px',
     borderRadius: '999px',
-    backgroundColor: SURFACE_BG,
-    boxShadow: INSET_SHADOW_STRONG,
+    backgroundColor: '#E6E6EB',
+    boxShadow: 'none',
     transitionProperty: 'background-color, box-shadow',
     transitionDuration: '160ms',
   },
@@ -449,9 +450,8 @@ const useStyles = makeStyles({
     width: '18px',
     height: '18px',
     borderRadius: '50%',
-    backgroundColor: tokens.colorNeutralBackground1,
-    boxShadow:
-      '1px 1px 3px rgba(163, 177, 198, 0.55), -1px -1px 3px rgba(255, 255, 255, 0.9)',
+    backgroundColor: '#FFFFFF',
+    boxShadow: '0 1px 2px rgba(0, 0, 0, 0.2)',
     transitionProperty: 'transform, background-color',
     transitionDuration: '160ms',
   },
@@ -498,21 +498,22 @@ const useStyles = makeStyles({
     height: '18px',
     margin: 0,
     padding: 0,
-    border: 0,
+    border: '1px solid #D1D1D6',
     borderRadius: '50%',
     backgroundColor: SURFACE_BG,
     backgroundImage: 'none',
     backgroundRepeat: 'no-repeat',
     backgroundPosition: 'center',
-    boxShadow: INSET_SHADOW_STRONG,
+    boxShadow: 'none',
     cursor: 'pointer',
     outline: 'none',
     transitionProperty: 'background-color, box-shadow, background-image',
     transitionDuration: '150ms',
     ':checked': {
       backgroundColor: '#FFFFFF',
+      border: `1px solid ${tokens.colorBrandBackground}`,
       backgroundImage: `radial-gradient(circle, ${tokens.colorBrandBackground} 0 3.2px, transparent 4px)`,
-      boxShadow: `inset 0 0 0 2px ${tokens.colorBrandBackground}`,
+      boxShadow: 'none',
     },
     ':focus-visible': {
       outline: FOCUS_OUTLINE,
@@ -559,8 +560,8 @@ const useStyles = makeStyles({
     '::-webkit-slider-runnable-track': {
       height: '8px',
       borderRadius: '999px',
-      backgroundColor: SURFACE_BG,
-      boxShadow: INSET_SHADOW_STRONG,
+      backgroundColor: '#E6E6EB',
+      boxShadow: 'none',
     },
     '::-webkit-slider-thumb': {
       appearance: 'none',
@@ -569,16 +570,16 @@ const useStyles = makeStyles({
       height: '20px',
       marginTop: '-6px',
       borderRadius: '50%',
-      border: '3px solid #F4F6FB',
-      backgroundColor: tokens.colorBrandBackground,
-      boxShadow: '0 2px 5px rgba(79, 107, 255, 0.4)',
+      border: '2px solid #1D1D1F',
+      backgroundColor: '#FFFFFF',
+      boxShadow: '0 1px 2px rgba(0, 0, 0, 0.15)',
       cursor: 'pointer',
     },
     '::-moz-range-track': {
       height: '8px',
       borderRadius: '999px',
-      backgroundColor: SURFACE_BG,
-      boxShadow: INSET_SHADOW_STRONG,
+      backgroundColor: '#E6E6EB',
+      boxShadow: 'none',
     },
     '::-moz-range-progress': {
       height: '8px',
@@ -589,9 +590,9 @@ const useStyles = makeStyles({
       width: '20px',
       height: '20px',
       borderRadius: '50%',
-      border: '3px solid #F4F6FB',
-      backgroundColor: tokens.colorBrandBackground,
-      boxShadow: '0 2px 5px rgba(79, 107, 255, 0.4)',
+      border: '2px solid #1D1D1F',
+      backgroundColor: '#FFFFFF',
+      boxShadow: '0 1px 2px rgba(0, 0, 0, 0.15)',
       cursor: 'pointer',
     },
     ':disabled': {
@@ -627,7 +628,7 @@ export interface InputProps
 }
 
 /**
- * Text input with an inset neumorphic shell. `style` is applied to the shell
+ * Text input with a white, hairline-bordered shell. `style` is applied to the shell
  * (`<span class="ui-input">`) so width/flex callers size the whole control;
  * `className` and a `ref` go to the native `<input>` so `wt-inline-input` and
  * `focus()` calls keep working.

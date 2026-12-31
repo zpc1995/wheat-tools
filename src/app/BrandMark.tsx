@@ -14,18 +14,12 @@ interface BrandMarkProps {
 }
 
 /**
- * Product mark: a geometric "W" on a rounded blue tile.
+ * Product mark: a geometric "W" on a warm orange tile.
  *
- * Chosen over the earlier wheat-ear marks because it stays legible at 16px
- * (browser tab / favicon size), where detailed glyphs collapse into noise, and
- * it ties directly to the `wheat.chat` name.
- *
- * The mark keeps its original blue gradient, which also matches the local UI
- * kit's brand blue. Every stop keeps the white W well above 3:1 (the WCAG
- * threshold for graphical objects), so it stays legible on the light chrome.
- *
- * A fixed gradient is used rather than `currentColor`: the mark is the one place
- * that should not follow the foreground colour.
+ * The mark stays legible at 16px (browser tab / favicon size), where detailed
+ * glyphs collapse into noise, and it ties directly to the `wheat.chat` name.
+ * The warm gradient matches the Bento accent family; the white W keeps a high
+ * contrast against both stops.
  */
 export function BrandMark({ size = 32, className }: BrandMarkProps) {
   const styles = useStyles();
@@ -43,9 +37,9 @@ export function BrandMark({ size = 32, className }: BrandMarkProps) {
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="0.4" y2="1">
-          <stop offset="0%" stopColor="#7cb3ff" />
-          <stop offset="45%" stopColor="#2f6fed" />
-          <stop offset="100%" stopColor="#1a4bb8" />
+          <stop offset="0%" stopColor="#FF9F0A" />
+          <stop offset="55%" stopColor="#FF7A2F" />
+          <stop offset="100%" stopColor="#FF5E3A" />
         </linearGradient>
       </defs>
       <rect
@@ -53,7 +47,7 @@ export function BrandMark({ size = 32, className }: BrandMarkProps) {
         y="1.5"
         width="21"
         height="21"
-        rx="6"
+        rx="7"
         fill={`url(#${gradientId})`}
       />
       <path

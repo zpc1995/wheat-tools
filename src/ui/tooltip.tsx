@@ -4,7 +4,7 @@
  * The first local replacement only moved the text onto `aria-label` and the
  * native `title` attribute. That kept the accessible name but lost the visible
  * styled hint entirely (and native tooltips cannot be styled, follow the
- * soft-plastic language or show reliably on keyboard focus). This version
+ * Bento language or show reliably on keyboard focus). This version
  * portals a real bubble to `document.body` while still cloning the single child
  * instead of wrapping it: many tooltips sit directly inside toolbar rows and
  * flex/grid layouts, where an extra inline wrapper changes sizing.
@@ -80,8 +80,8 @@ const useStyles = makeStyles({
     maxWidth: '280px',
     padding: '8px 12px',
     borderRadius: '10px',
-    backgroundColor: '#262B38',
-    color: '#F7F8FC',
+    backgroundColor: '#1D1D1F',
+    color: '#F5F5F7',
     fontFamily:
       "'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Microsoft YaHei UI', 'PingFang SC', sans-serif",
     fontSize: '12px',
@@ -100,7 +100,7 @@ const useStyles = makeStyles({
     width: '10px',
     height: '10px',
     borderRadius: '2px',
-    backgroundColor: '#262B38',
+    backgroundColor: '#1D1D1F',
     transform: 'rotate(45deg)',
   },
 });
